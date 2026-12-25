@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Butrint Bytyqi',
-  headline: 'AI Systems · Backend Engineering · Cloud Infrastructure',
+  headline: 'AI Systems · Full Stack Engineering · Cloud',
   title: 'Software Engineer',
   location: 'Vienna, Austria',
   email: 'butrinti022@gmail.com',
@@ -10,7 +10,6 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/butrint-bytyqi-37859a235/',
   cvUrl: 'ButrintBytyqiCV.pdf',
   meta: [
-    { label: 'Based in', value: 'Vienna, AT' },
     { label: 'Currently', value: 'DORA Consulting · Software Engineer' },
     { label: 'Studying', value: 'TU Wien, MSc' },
   ],

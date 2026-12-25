@@ -65,13 +65,13 @@ export default function Projects() {
   return (
     <section id="work" className="projects">
       <div className="container">
-        <SectionHeader number="03" label="Work" title="Selected projects" />
+        <SectionHeader number="01" label="Work" title="Selected projects" />
         <ol className="proj__list">
           {projects.map((project, i) => {
             const index = String(i + 1).padStart(2, '0');
             const facts = FACTS.filter(([key]) => project[key]);
             return (
-              <li key={project.title}>
+              <li key={project.id} id={project.id}>
                 <article className={`proj__row ${i % 2 ? 'proj__row--flip' : ''}`}>
                   <span className="proj__index" aria-hidden="true">{index}</span>
                   <div className="proj__body">
