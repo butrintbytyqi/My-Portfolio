@@ -41,6 +41,44 @@
   line-height: 1.1;
 }
 
+/* Shortcuts to the work, so it is one tap away from the opening screen. */
+.hero__work {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s4) var(--s6);
+  margin-top: var(--s8);
+}
+
+.hero__cta {
+  padding: var(--s3) var(--s6);
+  background: var(--accent);
+  color: var(--paper);
+  border-radius: 2px;
+  transition: background 0.2s ease;
+}
+
+.hero__cta:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.hero__featured {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s6);
+}
+
+.hero__featured a {
+  display: block;
+  padding-block: var(--s2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--gray-300);
+  text-underline-offset: 0.3em;
+}
+
 .hero__meta {
   grid-column: 10 / 13;
   align-self: end;
@@ -90,7 +128,26 @@
     grid-column: 1 / -1;
   }
 
+  .hero {
+    padding-top: calc(var(--nav-height) + var(--s8));
+  }
+
+  .hero__cta {
+    flex-basis: 100%;
+    text-align: center;
+  }
+
   .hero__meta {
-    margin-top: var(--s8);
+    margin-top: var(--s4);
+  }
+
+  .hero__fact {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    align-items: baseline;
+  }
+
+  .hero__fact dt {
+    margin-bottom: 0;
   }
 }

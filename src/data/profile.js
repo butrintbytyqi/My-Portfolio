@@ -10,7 +10,6 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/butrint-bytyqi-37859a235/',
   cvUrl: 'ButrintBytyqiCV.pdf',
   meta: [
-    { label: 'Based in', value: 'Vienna, AT' },
     { label: 'Currently', value: 'DORA Consulting · Software Engineer' },
     { label: 'Studying', value: 'TU Wien, MSc' },
   ],

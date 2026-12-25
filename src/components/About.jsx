@@ -6,7 +6,7 @@ export default function About() {
   return (
     <section id="about" className="about">
       <div className="container">
-        <SectionHeader number="01" label="About" title="Profile" />
+        <SectionHeader number="02" label="About" title="Profile" />
         <div className="grid">
           <div className="about__body">
             {about.paragraphs.map((paragraph) => (
