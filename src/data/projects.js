@@ -1,6 +1,7 @@
 // Selected work, in display order. Statuses: 'Production' | 'In Development' | 'Completed' | 'Demo' | 'Prototype'
 // Optional fields: year, live, github, caseStudy, and short detail lines (role, challenge, outcome).
 // A field is only shown when it has text, so leave out anything that is not verified.
+// caseStudy is a page address; its text lives in caseStudies.js.
 // Descriptions are two or three plain sentences with no hyphens or dashes. The
 // stack is shown separately, so descriptions do not list technologies again.
 //
@@ -9,7 +10,8 @@
 // clear inputs, steps, and outputs can be documented.
 export const projects = [
   {
-    title: 'DORATECH',
+    title: 'DianeDigital',
+    caseStudy: 'case-studies/dianedigital/',
     description:
       'Built a SaaS control plane where operators onboard customers, and once the first payment is recorded a worker provisions a separate Diane’s Table environment for each one. The worker runs queued provisioning jobs that create each customer’s own database, generated secrets, storage, and application containers, with safe retries and recovery from crashed jobs. Added operator tools for recording payments and renewals, archiving, time limited support access, and an audit log.',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker'],
@@ -23,6 +25,7 @@ export const projects = [
   },
   {
     title: 'DORA Finance',
+    caseStudy: 'case-studies/dora-finance/',
     description:
       'Built a financial back office platform that lets staff manage several client businesses in one system. Implemented outgoing invoices with generated PDFs, supplier invoice tracking, payments recorded in a cash and bank ledger, payroll, profit and loss reports, and document storage for each business. Worked on the application architecture, database design, role based permissions, and data isolation between businesses, and led the hosting evaluation for the production deployment.',
     stack: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker', 'Hetzner Cloud'],
@@ -43,14 +46,15 @@ export const projects = [
   },
   {
     title: 'Diane’s Table',
+    caseStudy: 'case-studies/dianes-table/',
     description:
-      'Developed Diane’s Table, formerly DoraDine, a reservation and table management application for restaurants, with a public booking flow for guests and an admin panel for staff. Implemented table assignment rules, a floor plan editor, opening hours and closures, staff roles, and language support for German, English, and Albanian. Integrated it with DORATECH so each customer can run their own isolated installation, with a one time administrator setup link and a secure support login.',
+      'Developed Diane’s Table, formerly DoraDine, a reservation and table management application for restaurants, with a public booking flow for guests and an admin panel for staff. Implemented table assignment rules, a floor plan editor, opening hours and closures, staff roles, and language support for German, English, and Albanian. Integrated it with DianeDigital so each customer can run their own isolated installation, with a one time administrator setup link and a secure support login.',
     stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker'],
     year: '2026',
     status: 'Production',
     role: 'Developed the product at DORA Consulting.',
     challenge:
-      'Turning a booking system built for one venue into a product that DORATECH can install separately for each customer.',
+      'Turning a booking system built for one venue into a product that DianeDigital can install separately for each customer.',
   },
   {
     title: 'Co-Pilot for Lawyers',
