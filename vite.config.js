@@ -1,10 +1,20 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { profile } from './src/data/profile.js';
+
+// Fills %SITE_URL% in index.html, so the public address is set in one place.
+const siteUrl = {
+  name: 'site-url',
+  transformIndexHtml: {
+    order: 'pre',
+    handler: (html) => html.replaceAll('%SITE_URL%', profile.site),
+  },
+};
 
 // Relative base so the same build works on Netlify (/) and
 // GitHub Pages project pages (/My-Portfolio/). Safe here: single
 // page, hash anchors only, no client-side routing.
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), siteUrl],
   base: './',
 });
