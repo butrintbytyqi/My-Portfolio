@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Butrint Bytyqi',
-  headline: 'AI Systems · Backend Engineering · Cloud Infrastructure',
+  headline: 'AI Systems · Full Stack Engineering · Cloud',
   title: 'Software Engineer',
   location: 'Vienna, Austria',
   email: 'butrinti022@gmail.com',

@@ -1,6 +1,6 @@
 # Butrint Bytyqi Portfolio
 
-Personal portfolio of Butrint Bytyqi, software engineer working on AI systems, backend engineering, and cloud infrastructure. Live at [butrintbytyqi.netlify.app](https://butrintbytyqi.netlify.app).
+Personal portfolio of Butrint Bytyqi, software engineer working on AI systems, full stack engineering, and cloud infrastructure. Live at [butrintbytyqi.netlify.app](https://butrintbytyqi.netlify.app).
 
 ## Stack
 

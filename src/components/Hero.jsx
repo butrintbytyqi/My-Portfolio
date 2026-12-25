@@ -3,7 +3,7 @@ import { projects } from '../data/projects';
 import './Hero.css';
 
 // Keep each term of the headline on one line, so it can only wrap after a
-// separator dot instead of splitting a term such as "Cloud Infrastructure".
+// separator dot instead of splitting a term such as "Full Stack Engineering".
 const headline = profile.headline
   .split(' · ')
   .map((term) => term.replace(/ /g, ' '))

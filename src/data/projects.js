@@ -49,7 +49,7 @@ export const projects = [
     id: 'dianes-table',
     title: 'Diane’s Table',
     description:
-      'A reservation and table management app for restaurants, formerly DoraDine, with guest booking and a staff admin panel. It includes table assignment, a floor plan editor, and support for German, English, and Albanian. Through DianeDigital, each customer can run an isolated installation.',
+      'An advanced booking system for restaurants, formerly DoraDine, where staff manage reservations and tables on an interactive floor plan. It includes guest booking, user creation, role based access, and support for German, English, and Albanian. Through DianeDigital, each customer can run an isolated installation.',
     stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker'],
     year: '2026',
     status: 'Production',
