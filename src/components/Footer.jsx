@@ -11,7 +11,8 @@ export default function Footer() {
           <p className="footer__tag">
             Software engineer building AI systems, backend services, and cloud infrastructure.
           </p>
-          <p className="mono-label footer__copy">© {new Date().getFullYear()}</p>
+          {/* The prerendered year can be older than the visitor's. */}
+          <p className="mono-label footer__copy" suppressHydrationWarning>© {new Date().getFullYear()}</p>
         </div>
 
         <nav className="footer__nav" aria-label="Footer sections">

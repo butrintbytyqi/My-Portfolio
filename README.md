@@ -1,6 +1,6 @@
 # Butrint Bytyqi Portfolio
 
-Personal portfolio of Butrint Bytyqi, software engineer working on AI systems, backend engineering, and cloud infrastructure. Live at [butrintbytyqi.netlify.app](https://butrintbytyqi.netlify.app).
+Personal portfolio of Butrint Bytyqi, software engineer working on AI systems, backend engineering, and cloud infrastructure. Live at [butrintbytyqi.com](https://butrintbytyqi.com).
 
 ## Stack
 
@@ -30,16 +30,22 @@ Projects live in `src/data/projects.js`. `projects` is the ordered selected work
 ```bash
 npm install
 npm run dev       # dev server
-npm run build     # production build → dist/
+npm run build     # production build → dist/, with the page prerendered into index.html
 npm run preview   # serve the build locally
 ```
 
 ## Deployment
 
-- **Netlify** (canonical): builds from the repo, publish directory `dist`
+- **Netlify** (main host): builds from the repo, publish directory `dist`
 - **GitHub Pages** (mirror): `.github/workflows/deploy.yml` builds on push to `main` and deploys `dist/` to the `gh-pages` branch
 
 `vite.config.js` uses `base: './'` so the same build works at both a domain root and a project path.
+
+## Sharing and search
+
+`index.html` holds the canonical link, sharing tags, and structured data. Their address comes from `site` in `src/data/profile.js`. Update the structured data there when your job or studies change.
+
+The preview image is `public/og-image.png` (1200 × 630). To change it, edit `scripts/og-image.html` and take a 1200 × 630 screenshot of it in a browser after `npm install`.
 
 ## Contact form
 
