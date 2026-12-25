@@ -2,7 +2,8 @@
 // come from the matching entry in projects.js.
 //
 // Everything here follows projects.js, experience.js, the CV, or figures Butrint
-// confirmed in December 2026 (setup time, number of restaurants, every `why`), except the draft
+// confirmed in December 2026 (setup time, number of restaurants, the
+// interactive plan and user accounts in Diane’s Table, every `why`), except the draft
 // fields below. Drafts never show on the published site (see README):
 //   guess        a likely reason that is NOT confirmed. Rename to `why` once it is.
 //   missing      facts that would make the case study stronger.
@@ -88,15 +89,15 @@ export const caseStudies = {
 
   'dianes-table': {
     summary:
-      'A reservation and table management application for restaurants, with a public booking flow for guests and an admin panel for staff.',
+      'An advanced booking system for restaurants. Guests book online, and staff manage the reservations on an interactive plan of the restaurant.',
     problem:
       'The booking system was built for one venue. It had to become a product that DianeDigital can install separately for each customer.',
     stepsTitle: 'From booking to table',
     steps: [
-      { title: 'Set up the restaurant', text: 'Staff draw the floor plan and set opening hours and closures.' },
+      { title: 'Set up the restaurant', text: 'The restaurant draws its floor plan, sets opening hours and closures, and creates user accounts for its staff.' },
       { title: 'Book', text: 'Guests reserve through the public booking flow.' },
       { title: 'Assign a table', text: 'Table assignment rules match the reservation to a table.' },
-      { title: 'Run the service', text: 'Staff manage reservations in the admin panel, with access based on their role.' },
+      { title: 'Run the service', text: 'Staff manage reservations on the interactive restaurant plan in the admin panel. Role based access control decides what each person can see and do.' },
     ],
     decisions: [
       {
@@ -106,7 +107,7 @@ export const caseStudies = {
       },
       {
         title: 'Restaurant setup inside the application',
-        text: 'The floor plan, opening hours, closures, and staff roles are all managed in the application.',
+        text: 'The floor plan, opening hours, closures, user accounts, and staff roles are all managed in the application.',
         why: 'Moving these out of the code is what made a system for one venue reusable.',
       },
       {
