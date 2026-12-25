@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { navItems } from '../data/nav';
 import './Nav.css';
@@ -7,6 +7,7 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
+  const toggleRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -38,6 +39,18 @@ export default function Nav() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      // Focus may be on a link inside the overlay, which is about to be hidden.
+      toggleRef.current?.focus();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+
   return (
     <>
       <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
@@ -62,6 +75,7 @@ export default function Nav() {
           </nav>
 
           <button
+            ref={toggleRef}
             type="button"
             className="mono-label nav__toggle"
             onClick={() => setOpen(!open)}
