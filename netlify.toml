@@ -6,3 +6,8 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# Show unconfirmed case study text and screenshot slots in pull request
+# previews only. The published site leaves them out.
+[context.deploy-preview.environment]
+  VITE_SHOW_DRAFTS = "true"
