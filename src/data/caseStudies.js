@@ -2,7 +2,7 @@
 // come from the matching entry in projects.js.
 //
 // Everything here follows projects.js, experience.js, the CV, or figures Butrint
-// confirmed in December 2026 (setup time, number of restaurants), except the draft
+// confirmed in December 2026 (setup time, number of restaurants, every `why`), except the draft
 // fields below. Drafts never show on the published site (see README):
 //   guess        a likely reason that is NOT confirmed. Rename to `why` once it is.
 //   missing      facts that would make the case study stronger.
@@ -24,17 +24,22 @@ export const caseStudies = {
       {
         title: 'A separate environment for each customer',
         text: 'Each customer has their own database, secrets, storage, and containers instead of sharing one installation.',
-        guess: 'This keeps a fault or a data leak at one restaurant away from every other one.',
+        why: 'This keeps a fault or a data leak at one restaurant away from every other one.',
+      },
+      {
+        title: 'Payment comes before provisioning',
+        text: 'An environment is only provisioned once the customer’s first payment is recorded.',
+        guess: 'Servers and databases are only paid for and maintained for customers who have committed.',
       },
       {
         title: 'Provisioning runs as queued jobs',
         text: 'A worker does the setup, with safe retries and recovery when a job crashes partway.',
-        guess: 'Creating databases and containers takes too long, and can fail in too many ways, to run inside a web request.',
+        why: 'Creating databases and containers takes too long, and can fail in too many ways, to run inside a web request.',
       },
       {
         title: 'Support access that expires',
         text: 'Support access is time limited, and an audit log is part of the operator tools.',
-        guess: 'Support staff sometimes need to get in, but nobody should keep permanent access to a customer’s system.',
+        why: 'Support staff sometimes need to get in, but nobody should keep permanent access to a customer’s system.',
       },
     ],
     outcome:
@@ -59,17 +64,22 @@ export const caseStudies = {
       {
         title: 'Data isolation between businesses',
         text: 'I worked on the database design, the role based permissions, and the isolation that keeps businesses apart.',
-        guess: 'Isolation is enforced on the server, so a mistake in the interface cannot show one business’s figures to another.',
+        why: 'Isolation is enforced on the server, so a mistake in the interface cannot show one business’s figures to another.',
       },
       {
         title: 'A separate backend',
         text: 'The platform uses Next.js for the interface and NestJS for the backend, with PostgreSQL through Prisma.',
-        guess: 'Keeping the financial rules in one backend makes them easier to test and protect than spreading them across pages.',
+        why: 'Keeping the financial rules in one backend makes them easier to test and protect than spreading them across pages.',
+      },
+      {
+        title: 'Cash and bank payments in one ledger',
+        text: 'Payments are recorded in a cash and bank ledger, in the same system as invoices and payroll.',
+        guess: 'Reports can then rely on what was actually paid, not only on what was invoiced.',
       },
       {
         title: 'Hosting on Hetzner Cloud',
         text: 'I led the hosting evaluation for the production deployment, which runs in Docker.',
-        guess: 'Cost and keeping financial data in the EU were the main reasons for the choice.',
+        why: 'Cost and keeping financial data in the EU were the main reasons for the choice.',
       },
     ],
     outcome: 'DORA Finance is in production.',
@@ -92,22 +102,22 @@ export const caseStudies = {
       {
         title: 'Separate installations',
         text: 'Each customer runs their own isolated installation, provisioned by DianeDigital.',
-        guess: 'Separate installations meant the original system needed fewer changes than sharing one database between restaurants.',
+        why: 'Separate installations meant the original system needed fewer changes than sharing one database between restaurants.',
       },
       {
         title: 'Restaurant setup inside the application',
         text: 'The floor plan, opening hours, closures, and staff roles are all managed in the application.',
-        guess: 'Moving these out of the code is what made a system for one venue reusable.',
+        why: 'Moving these out of the code is what made a system for one venue reusable.',
       },
       {
         title: 'Three languages',
         text: 'The application supports German, English, and Albanian.',
-        guess: 'These are the languages of the first restaurants, their staff, and their guests.',
+        why: 'These are the languages of the first restaurants, their staff, and their guests.',
       },
       {
         title: 'Secure first access and support',
         text: 'A new customer starts with a one time administrator setup link, and support staff use a secure login.',
-        guess: 'No shared or default password ever has to be sent to a customer.',
+        why: 'No shared or default password ever has to be sent to a customer.',
       },
     ],
     outcome:
