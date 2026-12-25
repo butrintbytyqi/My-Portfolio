@@ -1,5 +1,5 @@
 // Selected work, in display order. Statuses: 'Production' | 'In Development' | 'Completed' | 'Demo' | 'Prototype'
-// `id` is the link target for a project (#doratech). The opening screen links to the first three.
+// `id` is the link target for a project (#dianedigital). The opening screen links to the first three.
 // Optional fields: year, live, github, caseStudy, and short detail lines (role, challenge, outcome).
 // A field is only shown when it has text, so leave out anything that is not verified.
 // Descriptions are two or three plain sentences with no hyphens or dashes. The
@@ -10,8 +10,8 @@
 // clear inputs, steps, and outputs can be documented.
 export const projects = [
   {
-    id: 'doratech',
-    title: 'DORATECH',
+    id: 'dianedigital',
+    title: 'DianeDigital',
     description:
       'A SaaS control plane that provisions a separate Diane’s Table environment for each customer once their first payment is recorded. A worker creates the database, secrets, storage, and containers, with safe retries and recovery from crashed jobs. Operator tools cover payments, renewals, support access, and an audit log.',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker'],
@@ -49,7 +49,7 @@ export const projects = [
     id: 'dianes-table',
     title: 'Diane’s Table',
     description:
-      'A reservation and table management app for restaurants, formerly DoraDine, with guest booking and a staff admin panel. It includes table assignment, a floor plan editor, and support for German, English, and Albanian. Through DORATECH, each customer can run an isolated installation.',
+      'A reservation and table management app for restaurants, formerly DoraDine, with guest booking and a staff admin panel. It includes table assignment, a floor plan editor, and support for German, English, and Albanian. Through DianeDigital, each customer can run an isolated installation.',
     stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker'],
     year: '2026',
     status: 'Production',
