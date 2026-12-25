@@ -7,14 +7,14 @@
 //   guess        a likely reason that is NOT confirmed. Rename to `why` once it is.
 //   missing      facts that would make the case study stronger.
 export const caseStudies = {
-  doratech: {
+  dianedigital: {
     summary:
       'A SaaS control plane that takes a customer from onboarding and first payment to a separate, running Diane’s Table environment.',
     problem:
       'Every customer needed a separate database and runtime, without anyone setting up servers by hand for each one.',
     stepsTitle: 'From customer to running environment',
     steps: [
-      { title: 'Onboard', text: 'An operator creates the customer in DORATECH.' },
+      { title: 'Onboard', text: 'An operator creates the customer in DianeDigital.' },
       { title: 'Record payment', text: 'Once the first payment is recorded, provisioning can begin.' },
       { title: 'Provision', text: 'A worker runs the queued job and creates the customer’s own database, generated secrets, storage, and application containers.' },
       { title: 'Hand over', text: 'A one time setup link lets the customer’s administrator get started in Diane’s Table.' },
@@ -80,7 +80,7 @@ export const caseStudies = {
     summary:
       'A reservation and table management application for restaurants, with a public booking flow for guests and an admin panel for staff.',
     problem:
-      'The booking system was built for one venue. It had to become a product that DORATECH can install separately for each customer.',
+      'The booking system was built for one venue. It had to become a product that DianeDigital can install separately for each customer.',
     stepsTitle: 'From booking to table',
     steps: [
       { title: 'Set up the restaurant', text: 'Staff draw the floor plan and set opening hours and closures.' },
@@ -91,7 +91,7 @@ export const caseStudies = {
     decisions: [
       {
         title: 'Separate installations',
-        text: 'Each customer runs their own isolated installation, provisioned by DORATECH.',
+        text: 'Each customer runs their own isolated installation, provisioned by DianeDigital.',
         guess: 'Separate installations meant the original system needed fewer changes than sharing one database between restaurants.',
       },
       {

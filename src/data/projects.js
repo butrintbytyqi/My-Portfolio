@@ -10,8 +10,8 @@
 // clear inputs, steps, and outputs can be documented.
 export const projects = [
   {
-    title: 'DORATECH',
-    caseStudy: 'case-studies/doratech/',
+    title: 'DianeDigital',
+    caseStudy: 'case-studies/dianedigital/',
     description:
       'Built a SaaS control plane where operators onboard customers, and once the first payment is recorded a worker provisions a separate Diane’s Table environment for each one. The worker runs queued provisioning jobs that create each customer’s own database, generated secrets, storage, and application containers, with safe retries and recovery from crashed jobs. Added operator tools for recording payments and renewals, archiving, time limited support access, and an audit log.',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker'],
@@ -48,13 +48,13 @@ export const projects = [
     title: 'Diane’s Table',
     caseStudy: 'case-studies/dianes-table/',
     description:
-      'Developed Diane’s Table, formerly DoraDine, a reservation and table management application for restaurants, with a public booking flow for guests and an admin panel for staff. Implemented table assignment rules, a floor plan editor, opening hours and closures, staff roles, and language support for German, English, and Albanian. Integrated it with DORATECH so each customer can run their own isolated installation, with a one time administrator setup link and a secure support login.',
+      'Developed Diane’s Table, formerly DoraDine, a reservation and table management application for restaurants, with a public booking flow for guests and an admin panel for staff. Implemented table assignment rules, a floor plan editor, opening hours and closures, staff roles, and language support for German, English, and Albanian. Integrated it with DianeDigital so each customer can run their own isolated installation, with a one time administrator setup link and a secure support login.',
     stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker'],
     year: '2026',
     status: 'Production',
     role: 'Developed the product at DORA Consulting.',
     challenge:
-      'Turning a booking system built for one venue into a product that DORATECH can install separately for each customer.',
+      'Turning a booking system built for one venue into a product that DianeDigital can install separately for each customer.',
   },
   {
     title: 'Co-Pilot for Lawyers',

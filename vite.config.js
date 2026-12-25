@@ -11,7 +11,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
-        doratech: 'case-studies/doratech/index.html',
+        dianeDigital: 'case-studies/dianedigital/index.html',
         doraFinance: 'case-studies/dora-finance/index.html',
         dianesTable: 'case-studies/dianes-table/index.html',
       },
