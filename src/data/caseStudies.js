@@ -1,11 +1,10 @@
 // Case study text, keyed by the page's slug. Title, role, year, status, and stack
 // come from the matching entry in projects.js.
 //
-// Everything here follows projects.js, experience.js, or the CV, except the draft
+// Everything here follows projects.js, experience.js, the CV, or figures Butrint
+// confirmed in December 2026 (setup time, number of restaurants), except the draft
 // fields below. Drafts never show on the published site (see README):
 //   guess        a likely reason that is NOT confirmed. Rename to `why` once it is.
-//   screenshots  slots for images that do not exist yet. Demo data only: no real
-//                customers or figures.
 //   missing      facts that would make the case study stronger.
 export const caseStudies = {
   doratech: {
@@ -39,9 +38,8 @@ export const caseStudies = {
       },
     ],
     outcome:
-      'The complete flow was tested on a production host: client creation, payment, provisioning, administrator setup, support access, renewal, and archive.',
-    screenshots: ['Customer list in the operator view', 'A provisioning job in progress', 'Audit log'],
-    missing: ['How long provisioning takes, compared with setting up a customer by hand', 'How many environments it has provisioned'],
+      'Fully adding a customer takes about three minutes. The complete flow was tested on a production host: client creation, payment, provisioning, administrator setup, support access, renewal, and archive.',
+    missing: ['How long setting up a customer took by hand', 'How many environments it has provisioned'],
   },
 
   'dora-finance': {
@@ -75,7 +73,6 @@ export const caseStudies = {
       },
     ],
     outcome: 'DORA Finance is in production.',
-    screenshots: ['Business switcher and overview', 'Invoice with its generated PDF', 'Profit and loss report'],
     missing: ['How many businesses or staff use it', 'What staff used before, and what became faster', 'Which hosting options were compared'],
   },
 
@@ -114,8 +111,7 @@ export const caseStudies = {
       },
     ],
     outcome:
-      'Diane’s Table is in production, with release and rollback capabilities for its client installations.',
-    screenshots: ['Guest booking flow on a phone', 'Floor plan editor', 'Reservations in the admin panel'],
-    missing: ['How many restaurants use it', 'How many reservations it has handled'],
+      'Six restaurants use Diane’s Table as of December 2026. It is in production, with release and rollback capabilities for its client installations.',
+    missing: ['How many reservations it has handled'],
   },
 };

@@ -152,17 +152,6 @@
   max-width: none;
 }
 
-.case__shots {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--s4);
-}
-
-.case__shot {
-  aspect-ratio: 4 / 3;
-  margin-top: 0;
-}
-
 .case__footer {
   display: flex;
   align-items: flex-end;
@@ -191,15 +180,6 @@
 
   .case__facts {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .case__shots {
-    grid-template-columns: 1fr;
-  }
-
-  .case__shot {
-    aspect-ratio: auto;
-    min-height: 120px;
   }
 
   .case__footer {

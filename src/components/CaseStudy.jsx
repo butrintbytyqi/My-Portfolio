@@ -79,19 +79,6 @@ export default function CaseStudy({ slug }) {
           </ol>
         </Section>
 
-        {showDrafts && study.screenshots?.length > 0 && (
-          <Section title="Screenshots">
-            <ul className="case__shots">
-              {study.screenshots.map((label) => (
-                <li className="case__draft case__shot" key={label}>
-                  <span className="mono-label">Screenshot needed, demo data only</span>
-                  {label}
-                </li>
-              ))}
-            </ul>
-          </Section>
-        )}
-
         <Section title="Key decisions">
           <ul className="case__decisions">
             {study.decisions.map((decision) => (
