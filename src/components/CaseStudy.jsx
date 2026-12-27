@@ -6,8 +6,6 @@ import './CaseStudy.css';
 // Case study pages sit two folders below the main page.
 const HOME = '../../';
 
-const showDrafts = import.meta.env.DEV || import.meta.env.VITE_SHOW_DRAFTS === 'true';
-
 const pathFor = (slug) => `case-studies/${slug}/`;
 const projectFor = (slug) => projects.find((project) => project.caseStudy === pathFor(slug));
 
@@ -20,7 +18,7 @@ function Section({ title, children }) {
   );
 }
 
-export default function CaseStudy({ slug }) {
+export default function CaseStudy({ slug, showDrafts }) {
   const study = caseStudies[slug];
   const project = projectFor(slug);
   const slugs = Object.keys(caseStudies);

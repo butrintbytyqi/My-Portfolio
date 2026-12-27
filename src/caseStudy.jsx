@@ -13,10 +13,19 @@ import './styles/utilities.css';
 
 import CaseStudy from './components/CaseStudy.jsx';
 
-const root = document.getElementById('root');
+// Must match what scripts/prerender.js passes, or hydration fails.
+const showDrafts = import.meta.env.DEV || import.meta.env.VITE_SHOW_DRAFTS === 'true';
 
-ReactDOM.createRoot(root).render(
+const root = document.getElementById('root');
+const page = (
   <React.StrictMode>
-    <CaseStudy slug={root.dataset.caseStudy} />
+    <CaseStudy slug={root.dataset.caseStudy} showDrafts={showDrafts} />
   </React.StrictMode>
 );
+
+// Production HTML is prerendered (scripts/prerender.js); the dev server's is empty.
+if (root.firstElementChild) {
+  ReactDOM.hydrateRoot(root, page);
+} else {
+  ReactDOM.createRoot(root).render(page);
+}

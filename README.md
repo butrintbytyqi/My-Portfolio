@@ -36,7 +36,7 @@ Entries under `guess` and `missing` are drafts. They show in `npm run dev` and i
 ```bash
 npm install
 npm run dev       # dev server
-npm run build     # production build → dist/, with the page prerendered into index.html
+npm run build     # production build → dist/, with every page prerendered
 npm run preview   # serve the build locally
 ```
 
