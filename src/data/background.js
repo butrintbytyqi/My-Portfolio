@@ -10,7 +10,7 @@ export const education = [
     school: 'University of Prizren “Ukshin Hoti”',
     period: '2021–2024',
     location: 'Prizren, Kosovo',
-    note: 'Thesis: “Vulnerability and Security Assessment of Web Applications”, covering SQL injection, XSS, and CSRF analysis with real-world case studies and mitigation strategies.',
+    note: 'Thesis: “Vulnerability and Security Assessment of Web Applications”, covering SQL injection, XSS, and CSRF.',
   },
 ];
 
@@ -19,7 +19,7 @@ export const recognition = [
     title: '1st Place, IDEA TO SCALE Startup Competition',
     issuer: 'Innovation and Training Park (ITP), Prizren',
     year: '2024',
-    note: 'Won first place among early-stage startups with DOA, recognized by a jury of investors for real-world impact, technical execution, and growth strategy.',
+    note: 'Won with DOA, chosen by a jury of investors.',
   },
   {
     title: 'Conference Research Presentation, BRIDGE 2023',
