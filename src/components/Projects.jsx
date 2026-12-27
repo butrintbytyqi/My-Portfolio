@@ -1,5 +1,6 @@
 import SectionHeader from './SectionHeader';
-import { projects, earlierProjects } from '../data/projects';
+import ProjectDiagram from './ProjectDiagram';
+import { featuredProjects, otherProjects, earlierProjects } from '../data/projects';
 import './Projects.css';
 
 const statusClass = {
@@ -61,60 +62,81 @@ function ProjectName({ project }) {
   );
 }
 
+function FeaturedProject({ project, index }) {
+  const facts = FACTS.filter(([key]) => project[key]);
+  return (
+    <article className="proj__feature">
+      <div className="proj__body">
+        <span className="mono-label proj__index" aria-hidden="true">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <h3 className="proj__title">
+          <ProjectName project={project} />
+        </h3>
+        <p className="proj__desc">{project.description}</p>
+        {facts.length > 0 && (
+          <dl className="proj__facts">
+            {facts.map(([key, label]) => (
+              <div className="proj__fact" key={key}>
+                <dt className="mono-label">{label}</dt>
+                <dd>{project[key]}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <p className="mono-label proj__stack">{project.stack.join(' · ')}</p>
+        <ProjectMeta project={project} />
+      </div>
+      <ProjectDiagram id={project.id} />
+    </article>
+  );
+}
+
+// A short row, used for the other and the earlier projects.
+function ProjectRow({ project }) {
+  const facts = FACTS.map(([key]) => project[key]).filter(Boolean);
+  return (
+    <li className="proj__row" id={project.id}>
+      <h3 className="proj__row-title">
+        <ProjectName project={project} />
+      </h3>
+      <div>
+        <p className="proj__row-desc">{project.description}</p>
+        {facts.length > 0 && <p className="proj__row-desc proj__row-facts">{facts.join(' ')}</p>}
+        <p className="mono-label proj__stack">{project.stack.join(' · ')}</p>
+        <ProjectMeta project={project} />
+      </div>
+    </li>
+  );
+}
+
 export default function Projects() {
   return (
     <section id="work" className="projects">
       <div className="container">
         <SectionHeader number="01" label="Work" title="Selected projects" />
-        <ol className="proj__list">
-          {projects.map((project, i) => {
-            const index = String(i + 1).padStart(2, '0');
-            const facts = FACTS.filter(([key]) => project[key]);
-            return (
-              <li key={project.id} id={project.id}>
-                <article className={`proj__row ${i % 2 ? 'proj__row--flip' : ''}`}>
-                  <span className="proj__index" aria-hidden="true">{index}</span>
-                  <div className="proj__body">
-                    <h3 className="proj__title">
-                      <ProjectName project={project} />
-                    </h3>
-                    <p className="proj__desc">{project.description}</p>
-                    {facts.length > 0 && (
-                      <dl className="proj__facts">
-                        {facts.map(([key, label]) => (
-                          <div className="proj__fact" key={key}>
-                            <dt className="mono-label">{label}</dt>
-                            <dd>{project[key]}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    )}
-                    <p className="mono-label proj__stack">{project.stack.join(' · ')}</p>
-                    <ProjectMeta project={project} />
-                  </div>
-                </article>
-              </li>
-            );
-          })}
+        <ol>
+          {featuredProjects.map((project, i) => (
+            <li key={project.id} id={project.id}>
+              <FeaturedProject project={project} index={i} />
+            </li>
+          ))}
         </ol>
+
+        <ul>
+          {otherProjects.map((project) => (
+            <ProjectRow project={project} key={project.id} />
+          ))}
+        </ul>
 
         {earlierProjects.length > 0 && (
           <details className="proj__earlier">
             <summary className="mono-label proj__earlier-toggle">
               <span>Earlier projects · {earlierProjects.length}</span>
             </summary>
-            <ul className="proj__earlier-list">
+            <ul>
               {earlierProjects.map((project) => (
-                <li className="proj__earlier-item" key={project.title}>
-                  <h3 className="proj__earlier-title">
-                    <ProjectName project={project} />
-                  </h3>
-                  <div>
-                    <p className="proj__earlier-desc">{project.description}</p>
-                    <p className="mono-label proj__stack">{project.stack.join(' · ')}</p>
-                    <ProjectMeta project={project} />
-                  </div>
-                </li>
+                <ProjectRow project={project} key={project.title} />
               ))}
             </ul>
           </details>
