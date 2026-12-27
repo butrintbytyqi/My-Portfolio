@@ -40,7 +40,7 @@ export default function Contact() {
       setStatus({ state: 'sent', message: 'Message sent. I’ll get back to you soon.' });
       setForm({ name: '', email: '', message: '', company: '' });
     } catch (error) {
-      console.error('EmailJS error:', error);
+      console.error('Contact form error:', error);
       setStatus({
         state: 'error',
         message: `Something went wrong. Email me directly at ${profile.email}.`,
@@ -74,6 +74,7 @@ export default function Contact() {
                   name="name"
                   type="text"
                   autoComplete="name"
+                  maxLength={100}
                   value={form.name}
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.name)}
@@ -92,6 +93,7 @@ export default function Contact() {
                   name="email"
                   type="email"
                   autoComplete="email"
+                  maxLength={254}
                   value={form.email}
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.email)}
@@ -109,6 +111,7 @@ export default function Contact() {
                   className="contact__field contact__field--area"
                   name="message"
                   rows={5}
+                  maxLength={5000}
                   value={form.message}
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.message)}
