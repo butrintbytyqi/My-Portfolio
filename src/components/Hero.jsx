@@ -1,12 +1,15 @@
 import { profile } from '../data/profile';
+import { projects } from '../data/projects';
 import './Hero.css';
 
 // Keep each term of the headline on one line, so it can only wrap after a
-// separator dot instead of splitting a term such as "Cloud Infrastructure".
+// separator dot instead of splitting a term such as "Full Stack Engineering".
 const headline = profile.headline
   .split(' · ')
   .map((term) => term.replace(/ /g, ' '))
   .join(' · ');
+
+const featured = projects.slice(0, 3);
 
 export default function Hero() {
   return (
@@ -21,6 +24,18 @@ export default function Hero() {
             <span className="hero__dot" aria-hidden="true">.</span>
             <em className="hero__em">{headline}</em>
           </h1>
+          <nav className="hero__work" aria-label="Featured projects">
+            <a className="mono-label hero__cta" href="#work">
+              See my projects <span aria-hidden="true">↓</span>
+            </a>
+            <ul className="hero__featured">
+              {featured.map((project) => (
+                <li key={project.id}>
+                  <a href={`#${project.id}`}>{project.title}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         <aside className="hero__meta">

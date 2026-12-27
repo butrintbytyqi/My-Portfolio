@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="footer__id">
           <p className="footer__name">Butrint Bytyqi<span aria-hidden="true">.</span></p>
           <p className="footer__tag">
-            Software engineer building AI systems, backend services, and cloud infrastructure.
+            Software engineer building AI systems, full stack applications, and cloud infrastructure.
           </p>
           {/* The prerendered year can be older than the visitor's. */}
           <p className="mono-label footer__copy" suppressHydrationWarning>© {new Date().getFullYear()}</p>
