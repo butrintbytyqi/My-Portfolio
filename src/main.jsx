@@ -13,8 +13,16 @@ import './styles/utilities.css';
 
 import App from './App.jsx';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root');
+const app = (
   <React.StrictMode>
     <App />
   </React.StrictMode>
 );
+
+// Production HTML is prerendered (scripts/prerender.js); the dev server's is empty.
+if (root.firstElementChild) {
+  ReactDOM.hydrateRoot(root, app);
+} else {
+  ReactDOM.createRoot(root).render(app);
+}

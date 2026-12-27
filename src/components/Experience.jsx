@@ -6,7 +6,7 @@ export default function Experience() {
   return (
     <section id="experience" className="experience">
       <div className="container">
-        <SectionHeader number="02" label="Experience" title="Where I’ve worked" />
+        <SectionHeader number="03" label="Experience" title="Where I’ve worked" />
         <ol className="exp__list">
           {experiences.map((exp) => (
             <li key={`${exp.company}-${exp.period}`}>

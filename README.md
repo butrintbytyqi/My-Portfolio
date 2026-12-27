@@ -1,6 +1,6 @@
 # Butrint Bytyqi Portfolio
 
-Personal portfolio of Butrint Bytyqi, software engineer working on AI systems, backend engineering, and cloud infrastructure. Live at [butrintbytyqi.netlify.app](https://butrintbytyqi.netlify.app).
+Personal portfolio of Butrint Bytyqi, software engineer working on AI systems, full stack engineering, and cloud infrastructure. Live at [butrintbytyqi.com](https://butrintbytyqi.com).
 
 ## Stack
 
@@ -23,7 +23,7 @@ Tokens live in `src/styles/tokens.css`; each component has a sibling stylesheet.
 
 All copy lives in plain data modules under `src/data/` (`profile`, `about`, `experience`, `projects`, `background`, `skills`, `nav`). Updating the site (adding a role, a project, a skill) is a data-only edit; no component changes needed. The downloadable CV is `public/ButrintBytyqiCV.pdf`.
 
-Projects live in `src/data/projects.js`. `projects` is the ordered selected work and `earlierProjects` fills the collapsed "Earlier projects" list. Each entry needs a title, description, stack, and status. `year`, `live`, `github`, `caseStudy`, and the short detail lines `role`, `challenge`, and `outcome` are optional and only render when they have text, so leave out anything that is not verified.
+Projects live in `src/data/projects.js`. `projects` is the ordered selected work and `earlierProjects` fills the collapsed "Earlier projects" list. The first three entries of `projects` are also linked from the opening screen, and each entry there needs a unique `id` for its link. Each entry needs a title, description, stack, and status. `year`, `live`, `github`, `caseStudy`, and the short detail lines `role`, `challenge`, and `outcome` are optional and only render when they have text, so leave out anything that is not verified.
 
 ## Case studies
 
@@ -36,16 +36,22 @@ Entries under `guess` and `missing` are drafts. They show in `npm run dev` and i
 ```bash
 npm install
 npm run dev       # dev server
-npm run build     # production build → dist/
+npm run build     # production build → dist/, with the page prerendered into index.html
 npm run preview   # serve the build locally
 ```
 
 ## Deployment
 
-- **Netlify** (canonical): builds from the repo, publish directory `dist`
+- **Netlify** (main host): builds from the repo, publish directory `dist`
 - **GitHub Pages** (mirror): `.github/workflows/deploy.yml` builds on push to `main` and deploys `dist/` to the `gh-pages` branch
 
 `vite.config.js` uses `base: './'` so the same build works at both a domain root and a project path.
+
+## Sharing and search
+
+`index.html` holds the canonical link, sharing tags, and structured data. Their address comes from `site` in `src/data/profile.js`. Update the structured data there when your job or studies change.
+
+The preview image is `public/og-image.png` (1200 × 630). To change it, edit `scripts/og-image.html` and take a 1200 × 630 screenshot of it in a browser after `npm install`.
 
 ## Contact form
 
