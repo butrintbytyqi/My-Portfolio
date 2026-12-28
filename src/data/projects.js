@@ -1,5 +1,7 @@
 // Selected work, in display order. Statuses: 'Production' | 'In Development' | 'Completed' | 'Demo' | 'Prototype'
 // `id` is the link target for a project (#dianedigital). The opening screen links to the first three.
+// The first three (featuredProjects) are shown large, each with a drawing from
+// ProjectDiagram.jsx, and the others as short rows.
 // Optional fields: year, live, github, caseStudy, and short detail lines (role, challenge, outcome).
 // A field is only shown when it has text, so leave out anything that is not verified.
 // caseStudy is a page address; its text lives in caseStudies.js.
@@ -39,16 +41,6 @@ export const projects = [
       'Keeping each client’s financial data separate while staff work across businesses.',
   },
   {
-    id: 'voice-ai',
-    title: 'Voice AI Lead Capture System',
-    description:
-      'A voice AI system that collects and validates customer information during calls. Each lead is structured, stored with its call ID, time, and source, and made available for reporting and follow up.',
-    stack: ['Python', 'Vertex AI', 'Cloud Run', 'BigQuery', 'Webhooks'],
-    year: '2026',
-    status: 'Completed',
-    role: 'Founding AI systems engineer at Attanda.',
-  },
-  {
     id: 'dianes-table',
     title: 'Diane’s Table',
     caseStudy: 'case-studies/dianes-table/',
@@ -60,6 +52,16 @@ export const projects = [
     role: 'Developed the product at DORA Consulting.',
     challenge:
       'Turning a booking system built for one venue into a product installed separately for each customer.',
+  },
+  {
+    id: 'voice-ai',
+    title: 'Voice AI Lead Capture System',
+    description:
+      'A voice AI system that collects and validates customer information during calls. Each lead is structured, stored with its call ID, time, and source, and made available for reporting and follow up.',
+    stack: ['Python', 'Vertex AI', 'Cloud Run', 'BigQuery', 'Webhooks'],
+    year: '2026',
+    status: 'Completed',
+    role: 'Founding AI systems engineer at Attanda.',
   },
   {
     id: 'copilot-for-lawyers',
@@ -84,6 +86,9 @@ export const projects = [
       'Won first place at the IDEA TO SCALE startup competition at ITP Prizren in 2024.',
   },
 ];
+
+export const featuredProjects = projects.slice(0, 3);
+export const otherProjects = projects.slice(3);
 
 // Older work, shown in a collapsed list below the selected projects.
 export const earlierProjects = [

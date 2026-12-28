@@ -2,15 +2,29 @@
 // Titles, dates, and bullets follow the CV (public/ButrintBytyqiCV.pdf).
 export const experiences = [
   {
+    company: 'DORA Consulting',
+    role: 'Software Engineer',
+    period: 'Jan 2026 – Present',
+    location: 'Remote',
+    summary:
+      'Full-stack work on business software and SaaS platforms, including the DianeDigital production infrastructure, DORA Finance, and Diane’s Table.',
+    points: [
+      'Own end-to-end development of business management features, delivering workflows for invoicing, payments, payroll, reporting, and customer and supplier management.',
+      'Design and implement backend APIs, PostgreSQL data models, and user-facing features using Next.js, NestJS, TypeScript, Prisma, and Docker.',
+      'Handle the software lifecycle from database design and implementation to testing, deployment, and production troubleshooting, resolving issues across the stack.',
+    ],
+    stack: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker', 'Hetzner'],
+  },
+  {
     company: 'Mercor Intelligence',
     role: 'Software Engineering Expert / Generalist Expert',
-    period: 'Jul 2026 – Present',
+    period: 'Jul 2026 – Nov 2026',
     location: 'Remote · Independent Contractor',
     summary:
-      'Independent contractor evaluating AI-generated software solutions and business deliverables.',
+      'Evaluated AI-generated software solutions and business deliverables.',
     points: [
-      'Independently evaluate AI-generated software solutions, examining source code, test suites, and system requirements to identify correctness and reliability issues.',
-      'Investigate implementation defects, missing edge cases, and inadequate test coverage, documenting technical findings to support the evaluation of AI coding models.',
+      'Independently evaluated AI-generated software solutions, examining source code, test suites, and system requirements to identify correctness and reliability issues.',
+      'Investigated implementation defects, missing edge cases, and inadequate test coverage, documenting technical findings to support the evaluation of AI coding models.',
       'Evaluated AI-generated business deliverables for accuracy, instruction compliance, and quality, applying consistent review standards across different tasks.',
     ],
     stack: ['AI Evaluation', 'Software Engineering'],
@@ -28,20 +42,6 @@ export const experiences = [
       'Managed deployment, monitoring, and improvement of AI services on Google Cloud, troubleshooting production issues and improving system reliability.',
     ],
     stack: ['Python', 'Vertex AI', 'BigQuery', 'Cloud SQL', 'Cloud Run', 'Webhooks'],
-  },
-  {
-    company: 'DORA Consulting',
-    role: 'Software Engineer',
-    period: 'Jan 2026 – Present',
-    location: 'Remote',
-    summary:
-      'Full-stack work on business software and SaaS platforms, including the DianeDigital production infrastructure, DORA Finance, and Diane’s Table.',
-    points: [
-      'Own end-to-end development of business management features, delivering workflows for invoicing, payments, payroll, reporting, and customer and supplier management.',
-      'Design and implement backend APIs, PostgreSQL data models, and user-facing features using Next.js, NestJS, TypeScript, Prisma, and Docker.',
-      'Handle the software lifecycle from database design and implementation to testing, deployment, and production troubleshooting, resolving issues across the stack.',
-    ],
-    stack: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker', 'Hetzner'],
   },
   {
     company: 'DOA (Digital Ordering Application)',

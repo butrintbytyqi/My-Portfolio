@@ -1,35 +1,31 @@
-.proj__row {
+/* The three main projects: text beside a drawing, swapping sides each time. */
+.proj__feature {
   display: grid;
-  grid-template-columns: 3fr 9fr;
-  gap: var(--grid-gap);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--s12);
+  align-items: center;
   border-top: 1px solid var(--rule);
-  padding-block: var(--s12);
+  padding-block: var(--s16);
 }
 
-.proj__row--flip {
-  grid-template-columns: 9fr 3fr;
+li:nth-child(even) > .proj__feature {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
 }
 
-.proj__row--flip .proj__index {
-  order: 2;
-  text-align: right;
-}
-
-.proj__row--flip .proj__body {
+li:nth-child(even) > .proj__feature .proj__body {
   order: 1;
 }
 
 .proj__index {
-  font-family: var(--font-mono);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  line-height: 1;
-  color: var(--gray-300);
+  display: block;
+  margin-bottom: var(--s3);
+  color: var(--gray-500);
 }
 
 .proj__title {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
-  line-height: 1.15;
+  font-size: var(--text-h2);
+  line-height: 1.05;
 }
 
 .proj__title a:hover {
@@ -137,28 +133,46 @@
   color: var(--ink);
 }
 
-.proj__earlier-item {
+/* Short rows: the other projects, and the earlier ones once opened. */
+.proj__row {
   display: grid;
-  grid-template-columns: 3fr 9fr;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: var(--grid-gap);
   border-top: 1px solid var(--rule);
   padding-block: var(--s6);
 }
 
-.proj__earlier-title {
+.proj__row-title {
   font-family: var(--font-display);
   font-size: var(--text-h3);
   line-height: 1.2;
 }
 
-.proj__earlier-title a:hover {
+.proj__row-title a:hover {
   color: var(--accent);
 }
 
-.proj__earlier-desc {
+.proj__row-desc {
   color: var(--gray-700);
   font-size: var(--text-sm);
-  max-width: 58ch;
+}
+
+.proj__row-facts {
+  margin-top: var(--s2);
+  color: var(--gray-500);
+}
+
+@media (max-width: 960px) {
+  .proj__feature,
+  li:nth-child(even) > .proj__feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s8);
+    padding-block: var(--s12);
+  }
+
+  li:nth-child(even) > .proj__feature .proj__body {
+    order: 0;
+  }
 }
 
 @media (max-width: 720px) {
@@ -167,24 +181,8 @@
     gap: var(--s1);
   }
 
-  .proj__earlier-item {
+  .proj__row {
     grid-template-columns: 1fr;
     gap: var(--s2);
-  }
-
-  .proj__row,
-  .proj__row--flip {
-    grid-template-columns: 1fr;
-    gap: var(--s3);
-    padding-block: var(--s8);
-  }
-
-  .proj__row--flip .proj__index {
-    order: 0;
-    text-align: left;
-  }
-
-  .proj__index {
-    font-size: 2rem;
   }
 }

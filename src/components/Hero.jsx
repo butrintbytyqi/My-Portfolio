@@ -1,5 +1,5 @@
 import { profile } from '../data/profile';
-import { projects } from '../data/projects';
+import { featuredProjects } from '../data/projects';
 import './Hero.css';
 
 // Keep each term of the headline on one line, so it can only wrap after a
@@ -8,8 +8,6 @@ const headline = profile.headline
   .split(' · ')
   .map((term) => term.replace(/ /g, ' '))
   .join(' · ');
-
-const featured = projects.slice(0, 3);
 
 export default function Hero() {
   return (
@@ -29,7 +27,7 @@ export default function Hero() {
               See my projects <span aria-hidden="true">↓</span>
             </a>
             <ul className="hero__featured">
-              {featured.map((project) => (
+              {featuredProjects.map((project) => (
                 <li key={project.id}>
                   <a href={`#${project.id}`}>{project.title}</a>
                 </li>
