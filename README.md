@@ -7,7 +7,7 @@ Personal portfolio of Butrint Bytyqi, software engineer working on AI systems, f
 - **React 18** + **Vite**: single-page app, no router
 - **Hand-rolled CSS**: design tokens + plain component stylesheets, no UI framework
 - **framer-motion**: the sliding nav underline indicator
-- **EmailJS**: contact form delivery
+- **Resend**: contact form delivery, through a Netlify Function
 
 ## Design
 
@@ -49,4 +49,11 @@ The preview image is `public/og-image.png` (1200 × 630). To change it, edit `sc
 
 ## Contact form
 
-The form sends via EmailJS using its public browser credentials in `src/lib/email.js`. To limit abuse, restrict the public key to allowed origins in the EmailJS dashboard (Account → Security → Allowed origins) and keep an eye on the monthly quota. A honeypot field filters naive bots client-side.
+The form posts to `/api/contact`, a Netlify Function in `netlify/functions/contact.js` that sends the message through [Resend](https://resend.com) to `email` in `src/data/profile.js`. Replies go to the visitor.
+
+Set these in Netlify under Project configuration → Environment variables, never in the repo, then redeploy:
+
+- `RESEND_API_KEY` (required): a Resend key with sending access only
+- `CONTACT_FROM` (optional): a sender on a domain verified in Resend, such as `Portfolio <contact@butrintbytyqi.com>`. Without it, mail comes from `onboarding@resend.dev`, which only delivers to the address that owns the Resend account.
+
+A hidden field and a limit of 5 messages a minute per visitor hold back spam. `npm test` checks the function without sending email. The form needs Netlify, so under `npm run dev` and on the GitHub Pages mirror it shows the direct email address instead of sending.
