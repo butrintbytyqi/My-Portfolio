@@ -4,6 +4,7 @@
 // ProjectDiagram.jsx, and the others as short rows.
 // Optional fields: year, live, github, caseStudy, and short detail lines (role, challenge, outcome).
 // A field is only shown when it has text, so leave out anything that is not verified.
+// caseStudy is a page address; its text lives in caseStudies.js.
 // Descriptions are two or three plain sentences with no hyphens or dashes. The
 // stack is shown separately, so descriptions do not list technologies again.
 //
@@ -14,6 +15,7 @@ export const projects = [
   {
     id: 'dianedigital',
     title: 'DianeDigital',
+    caseStudy: 'case-studies/dianedigital/',
     description:
       'A SaaS control plane that provisions a separate Diane’s Table environment for each customer once their first payment is recorded. A worker creates the database, secrets, storage, and containers, with safe retries and recovery from crashed jobs. Operator tools cover payments, renewals, support access, and an audit log.',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker'],
@@ -28,6 +30,7 @@ export const projects = [
   {
     id: 'dora-finance',
     title: 'DORA Finance',
+    caseStudy: 'case-studies/dora-finance/',
     description:
       'A back office platform where staff manage several client businesses in one system. It covers invoices, payments, payroll, profit and loss reports, and documents. I worked on the architecture, database design, permissions, and data isolation, and led the hosting evaluation.',
     stack: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker', 'Hetzner Cloud'],
@@ -40,6 +43,7 @@ export const projects = [
   {
     id: 'dianes-table',
     title: 'Diane’s Table',
+    caseStudy: 'case-studies/dianes-table/',
     description:
       'An advanced booking system for restaurants, formerly DoraDine, where staff manage reservations and tables on an interactive floor plan. It includes guest booking, user creation, role based access, and support for German, English, and Albanian. Through DianeDigital, each customer can run an isolated installation.',
     stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker'],
