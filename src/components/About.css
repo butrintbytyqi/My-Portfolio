@@ -16,25 +16,6 @@
   grid-column: 9 / 13;
 }
 
-.about__fact {
-  border-top: 1px solid var(--rule);
-  padding-block: var(--s3);
-}
-
-.about__fact dt {
-  color: var(--gray-500);
-  margin-bottom: var(--s1);
-}
-
-.about__fact dd {
-  font-size: var(--text-sm);
-  font-weight: 500;
-}
-
-.about__fact a:hover {
-  color: var(--accent);
-}
-
 .about__block {
   border-top: 1px solid var(--rule);
   padding-block: var(--s4);
@@ -54,11 +35,6 @@
 
 .about__level {
   color: var(--gray-500);
-}
-
-.about__interests {
-  font-size: var(--text-sm);
-  color: var(--gray-700);
 }
 
 @media (max-width: 720px) {

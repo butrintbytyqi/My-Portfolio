@@ -77,15 +77,27 @@
 }
 
 @media (max-width: 720px) {
+  .footer {
+    padding-block: var(--s12);
+  }
+
+  /* The two link lists sit side by side. */
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer__nav {
+    grid-column: span 1;
+  }
+
   .footer__id,
-  .footer__nav,
   .footer__meta {
     grid-column: 1 / -1;
   }
 
   .footer__nav,
   .footer__meta {
-    margin-top: var(--s8);
+    margin-top: var(--s4);
   }
 
   .footer__meta {

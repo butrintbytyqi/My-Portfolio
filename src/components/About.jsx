@@ -17,17 +17,6 @@ export default function About() {
           </div>
 
           <div className="about__aside">
-            <dl className="about__facts">
-              {about.quickFacts.map((fact) => (
-                <div key={fact.label} className="about__fact">
-                  <dt className="mono-label">{fact.label}</dt>
-                  <dd>
-                    {fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
             <div className="about__block">
               <h3 className="mono-label about__block-label">Languages</h3>
               <ul className="about__languages">
@@ -38,11 +27,6 @@ export default function About() {
                   </li>
                 ))}
               </ul>
-            </div>
-
-            <div className="about__block">
-              <h3 className="mono-label about__block-label">Interests</h3>
-              <p className="about__interests">{about.interests.join(', ')}</p>
             </div>
           </div>
         </div>

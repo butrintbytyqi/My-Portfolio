@@ -43,3 +43,9 @@
   --grid-gap: clamp(16px, 2vw, 32px);
   --nav-height: 64px;
 }
+
+@media (max-width: 720px) {
+  :root {
+    --section-pad: 4rem;
+  }
+}

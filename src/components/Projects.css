@@ -166,8 +166,8 @@ li:nth-child(even) > .proj__feature .proj__body {
   .proj__feature,
   li:nth-child(even) > .proj__feature {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--s8);
-    padding-block: var(--s12);
+    gap: var(--s6);
+    padding-block: var(--s8);
   }
 
   li:nth-child(even) > .proj__feature .proj__body {
@@ -177,8 +177,7 @@ li:nth-child(even) > .proj__feature .proj__body {
 
 @media (max-width: 720px) {
   .proj__fact {
-    grid-template-columns: 1fr;
-    gap: var(--s1);
+    grid-template-columns: 5rem 1fr;
   }
 
   .proj__row {

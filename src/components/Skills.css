@@ -22,6 +22,10 @@
   .skills__cluster {
     grid-template-columns: 1fr;
     gap: var(--s3);
-    padding-block: var(--s6);
+    padding-block: var(--s4);
+  }
+
+  .skills__items {
+    font-size: var(--text-base);
   }
 }
