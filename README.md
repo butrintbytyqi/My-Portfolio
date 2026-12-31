@@ -15,6 +15,7 @@ White canvas, small quiet type, and a few large rounded objects:
 - **Typeface** (self-hosted via [Fontsource](https://fontsource.org), zero external requests): [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk) throughout, with ink against gray for hierarchy
 - **Accent**: International Klein Blue `#002FA7`
 - **Motion**: the dot mark in the opening screen (`DotMark.jsx`), the project carousel, and the About text (`Statement.jsx`), and Pika, the guide (`Guide.jsx`). The dot mark stays still for visitors who prefer reduced motion
+- **Liquid glass**: add the class `glass` and the ref `glass` from `src/lib/glass.js` to an element that floats over the page. Chromium browsers bend the page behind it, others show frosted glass
 
 Tokens live in `src/styles/tokens.css`; each component has a sibling stylesheet.
 
@@ -31,7 +32,8 @@ A drop of water that hops from section to section and explains the page out loud
 - `src/data/guide.js`: what Pika says and where it sits. When facts on the page change, check these lines too
 - `public/guide/`: one recording per line, made with the open source voice model Kokoro
 - `scripts/guide-voice.py`: records every line again. Run it after changing any line. Setup is described at the top of the file
-- `src/lib/drop.js`: draws the drop with WebGL
+- `src/lib/drop.js`: draws the drop with WebGL, by following light through the water. It draws fewer pixels on slow computers
+- `src/assets/drop.webp`: a still of that drawing (`seconds: 0`, on the accent blue), shown until WebGL is ready. Save a new one if the look changes
 
 ## Case studies
 

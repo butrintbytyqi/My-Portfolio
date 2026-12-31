@@ -1,24 +1,10 @@
+import water from '../assets/drop.webp?inline';
 import './DropBody.css';
 
-// Pika as a plain drawing. It is part of the page's HTML, so it shows before any script
-// has loaded, and it stands in for the WebGL water until that is ready (see lib/drop.js).
+// Pika as a still picture of the water that lib/drop.js draws. It is part of the page's
+// HTML, so it shows before any script has loaded, and it stands in until WebGL is ready.
 export function DropBody() {
-  return (
-    <g className="drop-body">
-      <defs>
-        <radialGradient id="drop-water" cx="0.3" cy="0.3" r="0.85">
-          <stop offset="0" stopColor="#2F6FE0" />
-          <stop offset="0.5" stopColor="#4F97FA" />
-          <stop offset="1" stopColor="#B9E6FF" />
-        </radialGradient>
-      </defs>
-      <path
-        fill="url(#drop-water)"
-        d="M50 0C54 7 61 10 67 15C80 26 88 40 88 56A38 38 0 0 1 12 56C12 40 20 26 33 15C39 10 46 7 50 0Z"
-      />
-      <ellipse cx="38" cy="30" rx="4.5" ry="13" transform="rotate(20 38 30)" fill="#fff" opacity="0.9" />
-    </g>
-  );
+  return <image className="drop-body" href={water} x="-20" y="-20" width="140" height="140" />;
 }
 
 export function DropEyes() {

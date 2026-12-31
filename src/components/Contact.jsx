@@ -82,8 +82,8 @@ export default function Contact() {
       <SectionHeader number="06" title="Let’s work together" />
       <div className="contact">
         <div className="contact__intro">
-          <p>Have a project, a role, or an idea worth automating?</p>
-          <p className="quiet">I’d like to hear about it.</p>
+          <p>Got a project, a role, or something you’re tired of doing by hand?</p>
+          <p className="quiet">A few lines are enough to start.</p>
           <p className="contact__direct">
             <a className="text-link" href={`mailto:${profile.email}`}>{profile.email}</a>
           </p>

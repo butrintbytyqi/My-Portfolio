@@ -5,7 +5,7 @@
 // Optional fields: year, live, github, caseStudy, and short detail lines (role, challenge, outcome).
 // A field is only shown when it has text, so leave out anything that is not verified.
 // caseStudy is a page address; its text lives in caseStudies.js.
-// Descriptions are two or three plain sentences with no hyphens or dashes. The
+// `tagline` is one short, dry line. Descriptions are two or three plain sentences with no hyphens or dashes. The
 // stack is shown separately, so descriptions do not list technologies again.
 //
 // "AI Business Automation Pipelines" is intentionally not listed. The Attanda work it
@@ -16,8 +16,9 @@ export const projects = [
     id: 'dianedigital',
     title: 'DianeDigital',
     caseStudy: 'case-studies/dianedigital/',
+    tagline: 'A first payment goes in. A running restaurant system comes out.',
     description:
-      'A SaaS control plane that provisions a separate Diane’s Table environment for each customer once their first payment is recorded. A worker creates the database, secrets, storage, and containers, with safe retries and recovery from crashed jobs. Operator tools cover payments, renewals, support access, and an audit log.',
+      'Each customer gets a separate Diane’s Table environment. A worker creates the database, secrets, storage, and containers, retries safely, and recovers from crashed jobs. Operators handle payments, renewals, and support access, and an audit log keeps track.',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker'],
     year: '2026',
     status: 'In Development',
@@ -31,8 +32,9 @@ export const projects = [
     id: 'dora-finance',
     title: 'DORA Finance',
     caseStudy: 'case-studies/dora-finance/',
+    tagline: 'Several businesses, one back office, separate books.',
     description:
-      'A back office platform where staff manage several client businesses in one system. It covers invoices, payments, payroll, profit and loss reports, and documents. I worked on the architecture, database design, permissions, and data isolation, and led the hosting evaluation.',
+      'Staff run invoices, payments, payroll, profit and loss reports, and documents for several clients in one place. I worked on the architecture, database design, permissions, and data isolation, and led the hosting evaluation.',
     stack: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker', 'Hetzner Cloud'],
     year: '2026',
     status: 'Production',
@@ -44,8 +46,9 @@ export const projects = [
     id: 'dianes-table',
     title: 'Diane’s Table',
     caseStudy: 'case-studies/dianes-table/',
+    tagline: 'The floor plan is the booking system.',
     description:
-      'An advanced booking system for restaurants, formerly DoraDine, where staff manage reservations and tables on an interactive floor plan. It includes guest booking, user creation, role based access, and support for German, English, and Albanian. Through DianeDigital, each customer can run an isolated installation.',
+      'Restaurant staff see their tables, and move bookings where they belong. Guest booking, user accounts, and role based access are built in, in German, English, and Albanian. Formerly DoraDine.',
     stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker'],
     year: '2026',
     status: 'Production',
@@ -56,8 +59,9 @@ export const projects = [
   {
     id: 'voice-ai',
     title: 'Voice AI Lead Capture System',
+    tagline: 'It takes the call, and the notes.',
     description:
-      'A voice AI system that collects and validates customer information during calls. Each lead is structured, stored with its call ID, time, and source, and made available for reporting and follow up.',
+      'The system collects and checks a customer’s details during the call. Each lead is stored with its call ID, time, and source, ready for reporting and follow up.',
     stack: ['Python', 'Vertex AI', 'Cloud Run', 'BigQuery', 'Webhooks'],
     year: '2026',
     status: 'Completed',
@@ -66,8 +70,9 @@ export const projects = [
   {
     id: 'copilot-for-lawyers',
     title: 'Co-Pilot for Lawyers',
+    tagline: 'It reads the fine print.',
     description:
-      'A demo legal assistant that reviews uploaded contracts, built with a small team. It searches clauses by meaning, flags potential GDPR, DORA, and contract risks, and answers questions about the contract.',
+      'Upload a contract, and it searches the clauses by meaning, flags possible GDPR, DORA, and contract risks, and answers questions. A demo, built with a small team.',
     stack: ['Python', 'RAG', 'LLaMA 3.3 70B', 'Groq API', 'ChromaDB', 'Streamlit'],
     year: '2026',
     status: 'Demo',
@@ -76,8 +81,9 @@ export const projects = [
   {
     id: 'doa',
     title: 'DOA Digital Ordering Application',
+    tagline: 'Scan. Order. Eat.',
     description:
-      'A digital ordering platform for restaurants that I co founded. Customers scan a table QR code, browse the menu, and order from their phones, while staff get order management, notifications, and reporting.',
+      'I co founded this ordering platform for restaurants. Guests scan a code on the table, browse the menu, and order from their phones. Staff get order management, notifications, and reporting.',
     stack: ['REST APIs', 'Auth & RBAC', 'SQL'],
     year: '2022 to 2024',
     status: 'Completed',

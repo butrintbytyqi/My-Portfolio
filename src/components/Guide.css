@@ -62,8 +62,6 @@
   max-width: 290px;
   padding: var(--s3) 40px var(--s3) var(--s4);
   border-radius: 18px;
-  background: #fff;
-  box-shadow: var(--lift);
   font-size: 0.9375rem;
   line-height: 1.4;
   animation: bubble-in 0.2s ease;

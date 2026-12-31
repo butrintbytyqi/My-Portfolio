@@ -18,17 +18,21 @@ from pathlib import Path
 import numpy as np
 from kokoro_onnx import Kokoro
 
-VOICE = "af_heart"
-SPEED = 1.06
+# A warm British storyteller: Kokoro's own "george", deepened with some of its "lewis".
+VOICES = {"bm_george": 0.6, "bm_lewis": 0.4}
+LANGUAGE = "en-gb"
+SPEED = 0.98
+# A little more chest, and the faint echo of a small room.
+SOUND = "bass=g=3:f=140,aecho=0.95:0.7:31|53:0.09|0.05,alimiter=limit=0.9"
 RATE = 20  # loudness values per second
 
 # How to say names the model gets wrong, as (its phonemes, ours).
 NAMES = [
     ("bjˈuːtɹɪnts", "buːtɹˈiːnts"),
     ("bjˈuːtɹɪnt", "buːtɹˈiːnt"),
-    ("dˈoʊə", "dˈiː ˈoʊ ˈeɪ"),
-    ("mˈɜːkɚ", "mɚkˈɔːɹ"),
-    ("lˈɔɪɚz", "lˈɔːjɚz"),
+    ("dˈəʊə", "dˈiː ˈəʊ ˈeɪ"),
+    ("mˈɜːkə", "mɜːkˈɔː"),
+    ("lˈɔɪəz", "lˈɔːjəz"),
 ]
 
 root = Path(__file__).resolve().parent.parent
@@ -43,13 +47,14 @@ lines = json.loads(
 )
 
 kokoro = Kokoro(sys.argv[1], sys.argv[2])
+voice = sum(kokoro.get_voice_style(name) * share for name, share in VOICES.items())
 voices = {}
 for line in lines:
     text = line["text"].replace("’", "'").replace("“", "").replace("”", "")
-    phonemes = kokoro.tokenizer.phonemize(text, "en-us")
+    phonemes = kokoro.tokenizer.phonemize(text, LANGUAGE)
     for wrong, right in NAMES:
         phonemes = phonemes.replace(wrong, right)
-    audio, rate = kokoro.create(phonemes, voice=VOICE, speed=SPEED, is_phonemes=True)
+    audio, rate = kokoro.create(phonemes, voice=voice, speed=SPEED, is_phonemes=True)
 
     # Trim the silence around the speech, and fade out so the end does not click.
     loud = np.flatnonzero(np.abs(audio) > 0.02)
@@ -67,7 +72,7 @@ for line in lines:
     }
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(rate), "-ac", "1",
-         "-i", "-", "-b:a", "56k", str(out / f"{line['id']}.mp3")],
+         "-i", "-", "-af", SOUND, "-b:a", "56k", str(out / f"{line['id']}.mp3")],
         input=audio.astype("<f4").tobytes(), check=True,
     )
     print(f"{line['id']}: {voices[line['id']]['seconds']} s")
