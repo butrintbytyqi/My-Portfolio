@@ -27,7 +27,7 @@
   padding-inline: 18px;
   border: 0;
   border-radius: 999px;
-  cursor: pointer;
+  cursor: var(--pointer-link);
 }
 
 .nav__pill:hover {

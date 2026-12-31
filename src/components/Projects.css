@@ -40,7 +40,7 @@
 }
 
 .slide:not(.slide--current) {
-  cursor: pointer;
+  cursor: var(--pointer-link);
 }
 
 .slide--current .tile {
@@ -100,7 +100,7 @@
   border: 0;
   border-radius: 50%;
   background: var(--panel);
-  cursor: pointer;
+  cursor: var(--pointer-link);
   transition: background 0.2s ease;
 }
 
@@ -110,7 +110,7 @@
 
 .carousel__controls button:disabled {
   color: var(--gray-300);
-  cursor: default;
+  cursor: var(--pointer);
 }
 
 /* Cards with a drawing of each main project */
@@ -165,7 +165,7 @@
 
 .projects__earlier summary {
   padding-block: var(--s4);
-  cursor: pointer;
+  cursor: var(--pointer-link);
   list-style: none;
 }
 
