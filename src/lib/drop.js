@@ -67,16 +67,41 @@ void main() {
   gl_FragColor = vec4(clamp(color, 0.0, 1.0) * alpha, alpha);
 }`;
 
-export function createDrop(canvas) {
+// Starting WebGL can hold up the page on some computers, so it starts a moment after Pika
+// is on screen and compiles in the background. `onReady` is called with the first frame.
+// Without WebGL it never is, and the drawing in DropBody.jsx stays.
+export function createDrop(canvas, onReady) {
+  let paint = null;
+  let timer = setTimeout(() => {
+    const compiled = compile(canvas);
+    if (!compiled) return;
+    const check = () => {
+      if (!compiled.done()) timer = setTimeout(check, 50);
+      else paint = compiled.start();
+    };
+    check();
+  }, 100);
+  let shown = false;
+
+  return {
+    draw(...values) {
+      if (!paint) return;
+      paint(...values);
+      if (!shown) onReady();
+      shown = true;
+    },
+    stop: () => clearTimeout(timer),
+  };
+}
+
+function compile(canvas) {
   const size = Math.round(108 * 1.4 * Math.min(window.devicePixelRatio || 1, 2));
   canvas.width = size;
   canvas.height = size;
   const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false });
-  if (!gl) {
-    canvas.classList.add('pika__plain');
-    return { draw() {} };
-  }
+  if (!gl) return null;
 
+  const background = gl.getExtension('KHR_parallel_shader_compile');
   const program = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
     const shader = gl.createShader(type);
@@ -85,10 +110,13 @@ export function createDrop(canvas) {
     gl.attachShader(program, shader);
   }
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    canvas.classList.add('pika__plain');
-    return { draw() {} };
-  }
+  return {
+    done: () => !background || gl.getProgramParameter(program, background.COMPLETION_STATUS_KHR),
+    start: () => (gl.getProgramParameter(program, gl.LINK_STATUS) ? painter(gl, program, size) : null),
+  };
+}
+
+function painter(gl, program, size) {
   gl.useProgram(program);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -101,14 +129,12 @@ export function createDrop(canvas) {
   const voice = uniform('voice');
   const limit = (value) => Math.max(-1, Math.min(1, value / 1400));
 
-  return {
-    draw(seconds, vx, vy, loudness) {
-      gl.viewport(0, 0, size, size);
-      // Kept small, since large numbers make the waves jumpy on some phones.
-      gl.uniform1f(time, seconds % 628.3185);
-      gl.uniform2f(speed, limit(vx), limit(vy));
-      gl.uniform1f(voice, loudness);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    },
+  return (seconds, vx, vy, loudness) => {
+    gl.viewport(0, 0, size, size);
+    // Kept small, since large numbers make the waves jumpy on some phones.
+    gl.uniform1f(time, seconds % 628.3185);
+    gl.uniform2f(speed, limit(vx), limit(vy));
+    gl.uniform1f(voice, loudness);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 }

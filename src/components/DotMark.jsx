@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import EarlyDrop from './DropBody';
 
 // The opening screen's object: a "B" made of dots that swell around the pointer.
 // Rendered as plain SVG, so it is complete before any script runs.
@@ -118,6 +119,7 @@ export default function DotMark() {
           />
         ))}
       </svg>
+      <EarlyDrop />
     </div>
   );
 }

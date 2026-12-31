@@ -143,10 +143,3 @@
     animation: none;
   }
 }
-
-/* Without WebGL, a drawn drop instead of a rendered one. */
-.pika__plain {
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff 0 5%, #5E9BFF 22%, #1F5BE0 60%, #9ED8FF);
-  scale: 0.6;
-}

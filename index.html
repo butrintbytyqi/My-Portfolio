@@ -26,6 +26,12 @@
   <meta property="og:image:alt"
     content="Butrint Bytyqi. AI Systems, Full Stack Engineering, Cloud. Software Engineer, Vienna, Austria." />
   <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    // Visitors who hid the guide should not see it flash up while the page loads.
+    try {
+      if (localStorage.getItem('pika-hidden') === '1') document.documentElement.classList.add('no-early-drop');
+    } catch {}
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",

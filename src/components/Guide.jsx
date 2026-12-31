@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { stops, projectLines } from '../data/guide';
 import voice from '../data/guideVoice.json';
 import { createDrop } from '../lib/drop';
+import { DropBody, DropEyes } from './DropBody';
 import './Guide.css';
 
 // Pika, a drop of water that hops down the page with the visitor and explains it.
@@ -69,7 +70,7 @@ export default function Guide() {
 
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pika = pikaRef.current;
-    const drop = createDrop(canvasRef.current);
+    const drop = createDrop(canvasRef.current, () => pika.classList.add('pika--water'));
     const audio = apiRef.current.audio ?? new Audio();
     apiRef.current.audio = audio;
 
@@ -83,6 +84,14 @@ export default function Guide() {
 
     // Motion
     const spot = { x: window.innerWidth * 0.5, y: -120, vx: 0, vy: 0, size: 60 };
+    // Take over from the drop that came with the page, in the same place.
+    const early = document.querySelector('.early-drop')?.getBoundingClientRect();
+    if (early?.width && early.bottom > 0) {
+      spot.x = early.left + early.width / 2;
+      spot.y = early.top + early.height / 2;
+      spot.size = early.width;
+    }
+    document.documentElement.classList.add('no-early-drop');
     let hop = null; // { from, start, time, height }
     let squash = 0;
     let squashSpeed = 0;
@@ -422,11 +431,14 @@ export default function Guide() {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('pointermove', onPointer, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
+    place();
+    think();
     const thinking = setInterval(think, 120);
     frame = requestAnimationFrame(move);
 
     return () => {
       silence();
+      drop.stop();
       clearTimeout(captionTimer);
       clearInterval(thinking);
       cancelAnimationFrame(frame);
@@ -490,12 +502,10 @@ export default function Guide() {
       >
         <canvas ref={canvasRef} />
         <svg viewBox="0 0 100 100" aria-hidden="true">
+          <DropBody />
           <g ref={eyesRef}>
             <g className="pika__eyes">
-              <ellipse cx="37" cy="57" rx="5.4" ry="7.4" />
-              <ellipse cx="63" cy="57" rx="5.4" ry="7.4" />
-              <circle cx="39" cy="54" r="2" fill="#fff" />
-              <circle cx="65" cy="54" r="2" fill="#fff" />
+              <DropEyes />
             </g>
             <ellipse ref={mouthRef} cx="50" cy="70" rx="6.5" ry="1.6" />
           </g>

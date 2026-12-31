@@ -21,6 +21,7 @@
 }
 
 .hero__mark {
+  position: relative;
   grid-column: 2;
   grid-row: 1 / -1;
   align-self: center;
