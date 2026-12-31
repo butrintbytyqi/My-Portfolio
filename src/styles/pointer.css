@@ -1,0 +1,32 @@
+/* The mouse pointer is a drop of water, and smiles over things that can be clicked.
+   Drawn by scripts/pointer.mjs. The numbers are the drop's tip, the point that clicks.
+   Text fields keep the browser's text cursor, and touch screens show no pointer. */
+:root {
+  --pointer: url('../assets/pointer/drop@1x.png') 2 2, auto;
+  --pointer-link: url('../assets/pointer/link@1x.png') 2 2, pointer;
+}
+
+@supports (cursor: image-set(url('x.png') 1x) 2 2, auto) {
+  :root {
+    --pointer: image-set(url('../assets/pointer/drop@1x.png') 1x, url('../assets/pointer/drop@2x.png') 2x) 2 2, auto;
+    --pointer-link: image-set(url('../assets/pointer/link@1x.png') 1x, url('../assets/pointer/link@2x.png') 2x) 2 2, pointer;
+  }
+}
+
+/* Visitors who set their own high contrast colours keep their own pointer. */
+@media (forced-colors: active) {
+  :root {
+    --pointer: auto;
+    --pointer-link: pointer;
+  }
+}
+
+html {
+  cursor: var(--pointer);
+}
+
+a[href],
+summary,
+label[for] {
+  cursor: var(--pointer-link);
+}

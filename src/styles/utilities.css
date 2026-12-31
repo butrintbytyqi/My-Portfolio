@@ -23,7 +23,7 @@ section {
   border-radius: 999px;
   background: var(--ink);
   color: var(--paper);
-  cursor: pointer;
+  cursor: var(--pointer-link);
   transition: background 0.2s ease;
 }
 
@@ -34,7 +34,7 @@ section {
 
 .pill:disabled {
   opacity: 0.55;
-  cursor: default;
+  cursor: var(--pointer);
 }
 
 .text-link {

@@ -5,6 +5,7 @@ import '@fontsource-variable/schibsted-grotesk';
 
 import './styles/tokens.css';
 import './styles/base.css';
+import './styles/pointer.css';
 import './styles/utilities.css';
 
 import CaseStudy from './components/CaseStudy.jsx';
