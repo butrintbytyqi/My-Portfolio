@@ -300,6 +300,8 @@ export default function Guide() {
       if (!settled || hop || now - lastLineEnd < 450) return;
       // Nobody wants to be talked over while writing a message.
       if (document.activeElement?.closest('form')) return;
+      // Nor invited to write once they have.
+      if (stop.section === '#contact' && document.querySelector('.contact__alert--sent')) return;
 
       const next = stop.lines.find(({ id, at }) => !said.has(id) && visible(at));
       if (next) {

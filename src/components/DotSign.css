@@ -1,0 +1,39 @@
+.dot-sign {
+  flex: none;
+  align-self: flex-start;
+  width: 56px;
+  aspect-ratio: 1;
+  border-radius: 26%;
+  background: var(--ink);
+  fill: #fff;
+}
+
+.dot-sign--sent {
+  align-self: center;
+  width: 112px;
+  background: var(--accent);
+  box-shadow: 0 16px 36px rgb(0 47 167 / 0.22);
+}
+
+.dot-sign circle:not(.dot-sign__lit) {
+  opacity: 0.45;
+}
+
+.dot-sign__lit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dot-lights 0.35s ease-out backwards;
+}
+
+@keyframes dot-lights {
+  from {
+    transform: scale(0.3);
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-sign__lit {
+    animation: none;
+  }
+}

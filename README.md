@@ -39,8 +39,6 @@ A drop of water that hops from section to section and explains the page out loud
 
 Each case study is its own page at `case-studies/<slug>/`, with its text in `src/data/caseStudies.js`. To add one, copy a folder in `case-studies/`, change its title, description and `data-case-study`, add the page to `vite.config.js`, add the text, and set `caseStudy` on the project.
 
-Entries under `guess` and `missing` are drafts. They show in `npm run dev` and in Netlify deploy previews, where `VITE_SHOW_DRAFTS` is `true`, and never on the published site. Once a guess is confirmed, rename it to `why`.
-
 ## Development
 
 ```bash
@@ -71,5 +69,7 @@ Set these in Netlify under Project configuration → Environment variables, neve
 
 - `RESEND_API_KEY` (required): a Resend key with sending access only
 - `CONTACT_FROM` (optional): a sender on a domain verified in Resend, such as `Portfolio <contact@butrintbytyqi.com>`. Without it, mail comes from `onboarding@resend.dev`, which only delivers to the address that owns the Resend account.
+
+After sending, a "Message sent" card takes the form's place. If sending fails, a card under the button keeps the visitor's text and offers to open it in their own email app. Both are in `Contact.jsx`, with signs from `DotSign.jsx`.
 
 A hidden field and a limit of 5 messages a minute per visitor hold back spam. `npm test` checks the function without sending email. The form needs Netlify, so under `npm run dev` and on the GitHub Pages mirror it shows the direct email address instead of sending.

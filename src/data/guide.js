@@ -60,8 +60,8 @@ export const stops = [
   {
     section: '#contact',
     lines: [
-      { id: 'contact', at: '.contact__form', side: 'above', along: 0.62, text: 'And that’s the story so far. Thank you for walking it with me! The next chapter is still blank. Maybe it begins with a message from you.' },
-      { id: 'bye', at: '.contact__form', side: 'above', along: 0.62, text: 'Take all the time you need. I’ll keep you company.' },
+      { id: 'contact', at: '.contact__form-wrap', side: 'above', along: 0.62, text: 'And that’s the story so far. Thank you for walking it with me! The next chapter is still blank. Maybe it begins with a message from you.' },
+      { id: 'bye', at: '.contact__form-wrap', side: 'above', along: 0.62, text: 'Take all the time you need. I’ll keep you company.' },
     ],
   },
 ];
