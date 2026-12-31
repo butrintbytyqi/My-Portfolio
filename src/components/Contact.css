@@ -1,58 +1,31 @@
-.contact__intro {
-  grid-column: 1 / 6;
-}
-
-.contact__lead {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  line-height: 1.2;
-}
-
-.contact__lead em {
-  color: var(--gray-500);
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s12);
+  max-width: 920px;
+  margin-inline: auto;
 }
 
 .contact__direct {
-  margin-top: var(--s8);
-  display: flex;
-  flex-direction: column;
-  gap: var(--s2);
-}
-
-.contact__mail {
-  color: var(--accent);
-  font-weight: 500;
-  font-size: var(--text-lg);
-}
-
-.contact__mail:hover {
-  text-decoration: underline;
-}
-
-.contact__phone {
-  color: var(--gray-500);
-}
-
-.contact__form-wrap {
-  grid-column: 7 / 13;
+  margin-block: var(--s6) var(--s2);
 }
 
 .contact__form {
   display: grid;
-  gap: var(--s6);
+  gap: var(--s4);
 }
 
 .contact__label {
   display: block;
-  color: var(--gray-700);
+  color: var(--gray-500);
   margin-bottom: var(--s2);
 }
 
 .contact__field {
   width: 100%;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 2px;
+  background: var(--panel);
+  border: 1px solid #8A8A84; /* 3:1 against the page, so the field is easy to see */
+  border-radius: 14px;
   padding: var(--s3) var(--s4);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -64,6 +37,7 @@
 }
 
 .contact__field--area {
+  display: block;
   resize: vertical;
   min-height: 140px;
 }
@@ -88,26 +62,6 @@
   flex-wrap: wrap;
 }
 
-.contact__submit {
-  background: var(--ink);
-  color: var(--paper);
-  border: 1px solid var(--ink);
-  border-radius: 2px;
-  padding: var(--s3) var(--s8);
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.contact__submit:hover:not(:disabled) {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.contact__submit:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-
 .contact__status {
   color: var(--gray-500);
 }
@@ -117,12 +71,8 @@
 }
 
 @media (max-width: 720px) {
-  .contact__intro,
-  .contact__form-wrap {
-    grid-column: 1 / -1;
-  }
-
-  .contact__form-wrap {
-    margin-top: var(--s8);
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s8);
   }
 }

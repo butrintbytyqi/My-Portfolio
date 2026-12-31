@@ -1,0 +1,28 @@
+/* Same size and place as Pika's first perch in Guide.jsx. */
+.hero__mark .early-drop {
+  --size: 86px;
+  position: absolute;
+  top: calc(var(--size) * -0.84);
+  left: calc(95% - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  overflow: visible;
+  fill: #06123A;
+  pointer-events: none;
+}
+
+.hero__mark .early-drop circle {
+  fill: #fff;
+}
+
+/* Set by Guide.jsx once it runs, and by index.html for visitors who hid Pika. */
+.no-early-drop .early-drop,
+.pika--water .drop-body {
+  display: none;
+}
+
+@media (max-width: 719px) {
+  .hero__mark .early-drop {
+    --size: 51px;
+  }
+}

@@ -1,46 +1,29 @@
-.bg__block {
-  grid-column: span 4;
-  border-top: 1px solid var(--rule);
-  padding-top: var(--s4);
+.bg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4);
 }
 
-.bg__label {
-  color: var(--gray-500);
+.bg__panel {
+  padding: var(--s6);
+  border-radius: var(--radius);
+  background: var(--panel);
 }
 
-.bg__entry {
+.bg__panel h3 {
+  font-weight: 400;
+}
+
+.bg__panel article {
   margin-top: var(--s6);
 }
 
-.bg__title {
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.bg__issuer {
-  font-size: var(--text-sm);
-  color: var(--gray-700);
-  margin-top: var(--s1);
-}
-
-.bg__year {
-  color: var(--gray-500);
+.bg__note {
   margin-top: var(--s2);
 }
 
-.bg__note {
-  font-size: var(--text-sm);
-  color: var(--gray-500);
-  margin-top: var(--s3);
-  line-height: 1.55;
-}
-
-@media (max-width: 720px) {
-  .bg__block {
-    grid-column: 1 / -1;
-  }
-
-  .bg__block + .bg__block {
-    margin-top: var(--s8);
+@media (max-width: 960px) {
+  .bg {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

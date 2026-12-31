@@ -1,146 +1,174 @@
+import { useEffect, useRef, useState } from 'react';
 import SectionHeader from './SectionHeader';
 import ProjectDiagram from './ProjectDiagram';
-import { featuredProjects, otherProjects, earlierProjects } from '../data/projects';
+import ProjectTile from './ProjectTile';
+import { projects, featuredProjects, earlierProjects } from '../data/projects';
 import './Projects.css';
 
-const statusClass = {
-  'Production': 'proj__status--production',
-  'In Development': 'proj__status--dev',
-  'Completed': 'proj__status--done',
-  'Demo': 'proj__status--demo',
-  'Prototype': 'proj__status--demo',
-};
+// The carousel opens on the first project with others visible on both sides, so
+// the last two come before it.
+const slides = [...projects.slice(-2), ...projects.slice(0, -2)];
+const FIRST = 2;
 
-// Optional detail lines. A line renders only when its field has text, so a
-// project without verified detail simply shows nothing here.
-const FACTS = [
-  ['role', 'Role'],
-  ['challenge', 'Problem'],
-  ['contribution', 'Contribution'],
-  ['outcome', 'Outcome'],
-];
+const when = (project) => [project.status, project.year].filter(Boolean).join(' · ');
 
-function ProjectMeta({ project }) {
+function Tags({ items }) {
   return (
-    <p className="mono-label proj__meta">
-      <span className={`proj__status ${statusClass[project.status] || ''}`}>
-        {project.status}
-      </span>
-      {project.year && <span className="proj__year"> · {project.year}</span>}
-      {project.github && project.live && (
-        <>
-          {' · '}
-          <a
-            className="proj__code"
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
+    <ul className="tags">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+// Swiped or scrolled sideways, or moved with the arrows. The project nearest the
+// middle is the current one, and only its text is shown.
+function Carousel() {
+  const trackRef = useRef(null);
+  const [current, setCurrent] = useState(FIRST);
+
+  const offsetOf = (slide) => {
+    const track = trackRef.current;
+    return slide.offsetLeft + slide.offsetWidth / 2 - track.clientWidth / 2;
+  };
+
+  useEffect(() => {
+    const track = trackRef.current;
+    const onScroll = () => {
+      const distances = [...track.children].map((s) => Math.abs(offsetOf(s) - track.scrollLeft));
+      setCurrent(distances.indexOf(Math.min(...distances)));
+    };
+    // Links such as #dora-finance open the carousel on that project.
+    const linked = () => slides.findIndex((project) => `#${project.id}` === window.location.hash);
+    const show = (index) => {
+      track.scrollTo({ left: offsetOf(track.children[index]), behavior: 'instant' });
+      onScroll();
+    };
+    const onHashChange = () => {
+      if (linked() >= 0) show(linked());
+    };
+    show(linked() >= 0 ? linked() : FIRST);
+    track.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('hashchange', onHashChange);
+    return () => {
+      track.removeEventListener('scroll', onScroll);
+      window.removeEventListener('hashchange', onHashChange);
+    };
+  }, []);
+
+  const goTo = (index) => {
+    trackRef.current.scrollTo({ left: offsetOf(trackRef.current.children[index]) });
+  };
+
+  return (
+    <div className="carousel" role="group" aria-label="Projects">
+      <ol className="carousel__track" ref={trackRef}>
+        {slides.map((project, i) => (
+          <li
+            key={project.id}
+            id={project.id}
+            className={`slide ${i === current ? 'slide--current' : ''}`}
+            onClick={i === current ? undefined : () => goTo(i)}
           >
-            Code <span aria-hidden="true">↗</span>
-          </a>
-        </>
-      )}
-      {project.caseStudy && (
-        <>
-          {' · '}
-          <a className="proj__code" href={project.caseStudy}>
-            Case study <span aria-hidden="true">→</span>
-          </a>
-        </>
-      )}
-    </p>
-  );
-}
-
-function ProjectName({ project }) {
-  const href = project.live || project.github;
-  if (!href) return project.title;
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-      {project.title} <span aria-hidden="true">↗</span>
-    </a>
-  );
-}
-
-function FeaturedProject({ project, index }) {
-  const facts = FACTS.filter(([key]) => project[key]);
-  return (
-    <article className="proj__feature">
-      <div className="proj__body">
-        <span className="mono-label proj__index" aria-hidden="true">
-          {String(index + 1).padStart(2, '0')}
+            <ProjectTile id={project.id} />
+            <div className="slide__text">
+              <h3>{project.title}</h3>
+              <p className="quiet">{when(project)}</p>
+              <p className="slide__desc">{project.description}</p>
+              <p className="quiet slide__role">
+                {[project.role, project.outcome].filter(Boolean).join(' ')}
+              </p>
+              {project.caseStudy && (
+                <a className="text-link" href={project.caseStudy}>
+                  Read the case study <span aria-hidden="true">→</span>
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className="carousel__controls">
+        <button
+          type="button"
+          aria-label="Previous project"
+          disabled={current === 0}
+          onClick={() => goTo(current - 1)}
+        >
+          ←
+        </button>
+        <span className="visually-hidden" aria-live="polite">{slides[current].title}</span>
+        <span className="carousel__dots" aria-hidden="true">
+          {slides.map((project, i) => (
+            <i key={project.id} className={i === current ? 'is-current' : undefined} />
+          ))}
         </span>
-        <h3 className="proj__title">
-          <ProjectName project={project} />
-        </h3>
-        <p className="proj__desc">{project.description}</p>
-        {facts.length > 0 && (
-          <dl className="proj__facts">
-            {facts.map(([key, label]) => (
-              <div className="proj__fact" key={key}>
-                <dt className="mono-label">{label}</dt>
-                <dd>{project[key]}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <p className="mono-label proj__stack">{project.stack.join(' · ')}</p>
-        <ProjectMeta project={project} />
+        <button
+          type="button"
+          aria-label="Next project"
+          disabled={current === slides.length - 1}
+          onClick={() => goTo(current + 1)}
+        >
+          →
+        </button>
       </div>
-      <ProjectDiagram id={project.id} />
-    </article>
-  );
-}
-
-// A short row, used for the other and the earlier projects.
-function ProjectRow({ project }) {
-  const facts = FACTS.map(([key]) => project[key]).filter(Boolean);
-  return (
-    <li className="proj__row" id={project.id}>
-      <h3 className="proj__row-title">
-        <ProjectName project={project} />
-      </h3>
-      <div>
-        <p className="proj__row-desc">{project.description}</p>
-        {facts.length > 0 && <p className="proj__row-desc proj__row-facts">{facts.join(' ')}</p>}
-        <p className="mono-label proj__stack">{project.stack.join(' · ')}</p>
-        <ProjectMeta project={project} />
-      </div>
-    </li>
+    </div>
   );
 }
 
 export default function Projects() {
   return (
     <section id="work" className="projects">
-      <div className="container">
-        <SectionHeader number="01" label="Work" title="Selected projects" />
-        <ol>
-          {featuredProjects.map((project, i) => (
-            <li key={project.id} id={project.id}>
-              <FeaturedProject project={project} index={i} />
-            </li>
-          ))}
-        </ol>
+      <SectionHeader number="01" title="Selected projects" />
+      <Carousel />
 
-        <ul>
-          {otherProjects.map((project) => (
-            <ProjectRow project={project} key={project.id} />
+      <div className="container projects__more">
+        <h3 className="projects__heading">How the main three work</h3>
+        <ul className="projects__cards">
+          {featuredProjects.map((project) => (
+            <li className="card" key={project.id}>
+              <ProjectDiagram id={project.id} />
+              <h4>
+                {project.title} <span className="quiet">· {project.status}</span>
+              </h4>
+              <p className="quiet card__problem">{project.challenge}</p>
+              <Tags items={project.stack} />
+              {project.caseStudy && (
+                <a className="text-link card__link" href={project.caseStudy}>
+                  {project.title} case study <span aria-hidden="true">→</span>
+                </a>
+              )}
+            </li>
           ))}
         </ul>
 
-        {earlierProjects.length > 0 && (
-          <details className="proj__earlier">
-            <summary className="mono-label proj__earlier-toggle">
-              <span>Earlier projects · {earlierProjects.length}</span>
-            </summary>
-            <ul>
-              {earlierProjects.map((project) => (
-                <ProjectRow project={project} key={project.title} />
-              ))}
-            </ul>
-          </details>
-        )}
+        <details className="projects__earlier">
+          <summary>
+            Earlier projects <span className="quiet">· {earlierProjects.length}</span>
+          </summary>
+          <ul>
+            {earlierProjects.map((project) => (
+              <li className="earlier" key={project.title}>
+                <div>
+                  <h4>
+                    {project.live ? (
+                      <a className="text-link" href={project.live} target="_blank" rel="noopener noreferrer">
+                        {project.title} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      project.title
+                    )}
+                  </h4>
+                  <p className="quiet">{when(project)}</p>
+                </div>
+                <div>
+                  <p>{project.description}</p>
+                  <Tags items={project.stack} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
     </section>
   );

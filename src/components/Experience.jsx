@@ -4,35 +4,29 @@ import './Experience.css';
 
 export default function Experience() {
   return (
-    <section id="experience" className="experience">
-      <div className="container">
-        <SectionHeader number="03" label="Experience" title="Where I’ve worked" />
-        <ol className="exp__list">
-          {experiences.map((exp) => (
-            <li key={`${exp.company}-${exp.period}`}>
-              <article className="exp__row">
-                <div className="exp__when">
-                  <p className="mono-label exp__period">{exp.period}</p>
-                  <p className="mono-label exp__location">{exp.location}</p>
-                </div>
-
-                <div className="exp__body">
-                  <h3 className="exp__role">{exp.role}</h3>
-                  <p className="exp__company">{exp.company}</p>
-                  <p className="exp__summary">{exp.summary}</p>
-                  <ul className="exp__points">
-                    {exp.points.map((point) => (
-                      <li key={point.slice(0, 24)}>{point}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <p className="mono-label exp__stack">{exp.stack.join(' · ')}</p>
-              </article>
-            </li>
-          ))}
-        </ol>
-      </div>
+    <section id="experience" className="container">
+      <SectionHeader number="03" title="Where I’ve worked" />
+      <ol className="exp">
+        {experiences.map((exp) => (
+          <li className="exp__row" key={`${exp.company}-${exp.period}`}>
+            <p className="quiet">
+              {exp.period}
+              <span className="exp__location">{exp.location}</span>
+            </p>
+            <div>
+              <h3>
+                {exp.company} <span className="quiet">· {exp.role}</span>
+              </h3>
+              <p className="exp__summary">{exp.summary}</p>
+              <ul className="exp__points">
+                {exp.points.map((point) => (
+                  <li key={point.slice(0, 24)}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

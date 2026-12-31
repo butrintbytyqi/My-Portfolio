@@ -1,153 +1,110 @@
+/* Text sits in the corners, with the mark alone in the middle. */
 .hero {
-  min-height: min(94vh, 960px);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding-top: calc(var(--nav-height) + var(--s16));
-  padding-bottom: 0;
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--s6);
+  padding-top: calc(var(--nav-height) + var(--s6));
+  padding-bottom: var(--s12);
 }
 
-.hero__grid {
-  align-items: end;
-  margin-bottom: var(--s12);
+.hero__name {
+  grid-column: 1;
+  font-weight: 500;
 }
 
 .hero__headline {
-  grid-column: 1 / 10;
-}
-
-.hero__kicker {
-  color: var(--gray-500);
-  margin-bottom: var(--s6);
-}
-
-.hero__title {
-  font-family: var(--font-display);
-  font-size: var(--text-display);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-}
-
-.hero__dot {
-  color: var(--accent);
-}
-
-.hero__em {
   display: block;
-  font-style: italic;
-  color: var(--gray-700);
-  font-size: 0.52em;
-  margin-top: var(--s4);
-  line-height: 1.1;
+  font-weight: 400;
 }
 
-/* Shortcuts to the work, so it is one tap away from the opening screen. */
-.hero__work {
+.hero__mark {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: center;
+  width: clamp(280px, 46vh, 460px);
+  aspect-ratio: 1;
+  padding: 7%;
+  border-radius: 24%;
+  background: var(--accent);
+  box-shadow: 0 30px 60px -20px rgb(0 47 167 / 0.45);
+}
+
+.hero__mark svg {
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.hero__mark circle {
+  fill: #fff;
+  pointer-events: none;
+}
+
+.hero__intro {
+  grid-column: 1;
+  grid-row: 3;
+  max-width: 34ch;
+  align-self: end;
+}
+
+.hero__intro p + p {
+  margin-top: var(--s4);
+}
+
+.hero__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s4) var(--s6);
-  margin-top: var(--s8);
+  margin-top: var(--s6);
 }
 
-.hero__cta {
-  padding: var(--s3) var(--s6);
-  background: var(--accent);
-  color: var(--paper);
-  border-radius: 2px;
-  transition: background 0.2s ease;
-}
-
-.hero__cta:hover {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.hero__featured {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--s6);
-}
-
-.hero__featured a {
-  display: block;
-  padding-block: var(--s2);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--gray-300);
-  text-underline-offset: 0.3em;
-}
-
-.hero__meta {
-  grid-column: 10 / 13;
+.hero__stats {
+  grid-column: 3;
+  grid-row: 3;
+  justify-self: end;
   align-self: end;
-  padding-bottom: var(--s2);
+  width: min(100%, 340px);
 }
 
-.hero__fact {
-  border-top: 1px solid var(--rule);
-  padding-block: var(--s3);
-}
-
-.hero__fact dt {
-  color: var(--gray-500);
-  margin-bottom: var(--s1);
-}
-
-.hero__fact dd {
-  font-size: var(--text-sm);
-  font-weight: 500;
-}
-
-.hero__links {
+.hero__stats div {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--s4);
-  border-top: 1px solid var(--rule);
-  padding-top: var(--s4);
-  margin-top: var(--s2);
+  justify-content: space-between;
+  gap: var(--s6);
+  padding-block: var(--s1);
 }
 
-.hero__links a {
-  color: var(--gray-700);
+.hero__stats dd {
+  font-variant-numeric: tabular-nums;
 }
 
-.hero__links a:hover,
-.hero__cv {
-  color: var(--accent);
-}
-
-@media (max-width: 720px) {
+@media (max-width: 960px) {
   .hero {
-    min-height: 88vh;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: var(--s8);
   }
 
-  .hero__headline,
-  .hero__meta {
-    grid-column: 1 / -1;
+  .hero > * {
+    grid-column: 1;
+    grid-row: auto;
   }
 
-  .hero {
-    padding-top: calc(var(--nav-height) + var(--s8));
+  .hero__mark {
+    width: min(72vw, 340px);
+    justify-self: center;
+    margin-block: var(--s4);
   }
 
-  .hero__cta {
-    flex-basis: 100%;
-    text-align: center;
+  .hero__intro {
+    max-width: 46ch;
   }
 
-  .hero__meta {
-    margin-top: var(--s4);
-  }
-
-  .hero__fact {
-    display: grid;
-    grid-template-columns: 6.5rem 1fr;
-    align-items: baseline;
-  }
-
-  .hero__fact dt {
-    margin-bottom: 0;
+  .hero__stats {
+    justify-self: stretch;
+    width: 100%;
   }
 }
