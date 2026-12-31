@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { navItems } from '../data/nav';
 import { profile } from '../data/profile';
+import { glass } from '../lib/glass';
 import './Nav.css';
 
 export default function Nav() {
@@ -33,15 +34,18 @@ export default function Nav() {
   return (
     <header className="nav" ref={navRef}>
       <div className="nav__bar">
-        <a href="#top" className="nav__pill nav__home" aria-label="Back to top" onClick={close}>
+        <a ref={glass} href="#top" className="glass nav__pill nav__home" aria-label="Back to top" onClick={close}>
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
             <path d="M3.5 9 10 3.5 16.5 9v7.5h-4.5v-4.5h-4v4.5H3.5z" />
           </svg>
         </a>
         <button
-          ref={toggleRef}
+          ref={(button) => {
+            toggleRef.current = button;
+            glass(button);
+          }}
           type="button"
-          className="nav__pill nav__toggle"
+          className="glass nav__pill nav__toggle"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-controls="menu"
@@ -51,10 +55,10 @@ export default function Nav() {
         </button>
         {/* Guide.jsx puts its sound button here. */}
         <span id="guide-control" className="nav__slot" />
-        <a href="#contact" className="nav__pill nav__contact" onClick={close}>Contact</a>
+        <a ref={glass} href="#contact" className="glass nav__pill nav__contact" onClick={close}>Contact</a>
       </div>
 
-      <nav id="menu" className={`nav__menu ${open ? 'nav__menu--open' : ''}`} aria-label="Sections">
+      <nav ref={glass} id="menu" className={`glass glass--thick nav__menu ${open ? 'nav__menu--open' : ''}`} aria-label="Sections">
         <ol>
           {navItems.map((item) => (
             <li key={item.id}>

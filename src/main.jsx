@@ -6,6 +6,7 @@ import '@fontsource-variable/schibsted-grotesk';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/utilities.css';
+import './styles/glass.css';
 
 import App from './App.jsx';
 

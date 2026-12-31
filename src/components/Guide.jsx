@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { stops, projectLines } from '../data/guide';
 import voice from '../data/guideVoice.json';
 import { createDrop } from '../lib/drop';
+import { glass } from '../lib/glass';
 import { DropBody, DropEyes } from './DropBody';
 import './Guide.css';
 
@@ -502,7 +503,8 @@ export default function Guide() {
     createPortal(
       <button
         type="button"
-        className="nav__pill nav__home"
+        ref={glass}
+        className="glass nav__pill nav__home"
         aria-label={mode === 'sound' ? 'Turn the guide’s voice off' : 'Turn the guide’s voice on'}
         onClick={mode === 'sound' ? soundOff : soundOn}
       >
@@ -539,7 +541,12 @@ export default function Guide() {
       </button>
 
       {(mode === 'ask' || caption) && (
-        <div ref={bubbleRef} className={`bubble ${mode === 'ask' ? 'bubble--ask' : ''}`}>
+        <div
+          ref={(bubble) => {
+            bubbleRef.current = bubble;
+            glass(bubble);
+          }}
+          className={`glass glass--thick bubble ${mode === 'ask' ? 'bubble--ask' : ''}`}>
           {mode === 'ask' ? (
             <>
               <p>{ASK}</p>

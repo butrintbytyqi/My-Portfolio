@@ -15,6 +15,7 @@ White canvas, small quiet type, and a few large rounded objects:
 - **Typeface** (self-hosted via [Fontsource](https://fontsource.org), zero external requests): [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk) throughout, with ink against gray for hierarchy
 - **Accent**: International Klein Blue `#002FA7`
 - **Motion**: the dot mark in the opening screen (`DotMark.jsx`), the project carousel, and the About text (`Statement.jsx`), and Pika, the guide (`Guide.jsx`). The dot mark stays still for visitors who prefer reduced motion
+- **Liquid glass**: add the class `glass` and the ref `glass` from `src/lib/glass.js` to an element that floats over the page. Chromium browsers bend the page behind it, others show frosted glass
 
 Tokens live in `src/styles/tokens.css`; each component has a sibling stylesheet.
 
