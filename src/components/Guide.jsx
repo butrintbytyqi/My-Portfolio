@@ -13,7 +13,7 @@ import './Guide.css';
 
 const HIDDEN_KEY = 'pika-hidden';
 const ASK = 'Oh, hi! Shall I show you around?';
-const recording = (id) => `guide/${id}.mp3`;
+const recording = (id) => `guide/${voice[id].file}`;
 
 const remembersHidden = () => {
   try {
@@ -30,22 +30,6 @@ const rememberHidden = (hidden) => {
     // Storage can be blocked. Pika then simply comes back on the next visit.
   }
 };
-
-// When each word is said, as a share of the recording: longer words and pauses at
-// punctuation take longer.
-function timeWords(text) {
-  const words = text.split(' ');
-  const weights = words.map(
-    (word) => word.length + 2 + (/[.!?]”?$/.test(word) ? 7 : /[,:]$/.test(word) ? 4 : 0)
-  );
-  const total = weights.reduce((sum, weight) => sum + weight, 0);
-  let sum = 0;
-  return words.map((word, i) => {
-    const start = sum / total;
-    sum += weights[i];
-    return { word, start };
-  });
-}
 
 // An element's background as [red, green, blue] from 0 to 1, or white if it has none.
 function colorOf(element) {
@@ -217,6 +201,7 @@ export default function Guide() {
 
     const finish = () => {
       if (line) said.add(line.id);
+      bubbleRef.current?.querySelectorAll('[data-line] span').forEach((span) => span.classList.add('is-said'));
       silence();
       lastLineEnd = performance.now();
       clearTimeout(captionTimer);
@@ -226,10 +211,9 @@ export default function Guide() {
     const say = (next, project) => {
       silence();
       clearTimeout(captionTimer);
-      const words = timeWords(next.text);
-      const current = { id: next.id, seconds: voice[next.id].seconds, startedAt: performance.now(), project, at: next.at };
+      const current = { id: next.id, seconds: voice[next.id].seconds, startedAt: performance.now(), project, at: next.at, beside: currentProject() };
       line = current;
-      setCaption({ id: next.id, words, seconds: current.seconds });
+      setCaption({ id: next.id, words: next.text.split(' ') });
       goTo(next);
       if (modeRef.current !== 'sound') return;
       current.withAudio = true;
@@ -262,8 +246,15 @@ export default function Guide() {
 
     const progress = () => {
       if (!line) return 0;
-      if (line.withAudio) return audio.currentTime / line.seconds;
-      return (performance.now() - line.startedAt) / 1000 / line.seconds;
+      return (line.withAudio ? audio.currentTime : (performance.now() - line.startedAt) / 1000) / line.seconds;
+    };
+
+    // Marks the words said so far, by the clock of the recording itself.
+    const followWords = () => {
+      const spans = bubbleRef.current?.querySelectorAll('[data-line] span');
+      if (!spans?.length || spans[0].parentElement.dataset.line !== line?.id) return;
+      const now = progress() * line.seconds + 0.06;
+      voice[line.id].words.forEach((start, i) => spans[i]?.classList.toggle('is-said', start <= now));
     };
 
     // Decides where Pika should be and what to say next. Runs a few times a second.
@@ -290,8 +281,11 @@ export default function Guide() {
       const inCarousel = stop.section === '.carousel';
       if (inCarousel) goTo(carouselPlace());
       if (line) {
-        const passed = line.project ? line.project !== currentProject() || !visible(carouselPlace().at) : !visible(line.at);
+        // In the carousel, a swipe ends the line, so the words belong to the project in view.
+        const swiped = inCarousel && line.beside !== currentProject();
+        const passed = swiped || !visible(line.project ? carouselPlace().at : line.at);
         if (passed && settled) {
+          if (swiped && !line.project) said.add(line.id);
           silence();
           setCaption(null);
         } else if (!line.withAudio && progress() >= 1) finish();
@@ -399,6 +393,7 @@ export default function Guide() {
         const levels = voice[line.id].loudness;
         open = Number(levels[Math.floor(progress() * levels.length)] ?? 0) / 9;
       }
+      if (line) followWords();
       mouth += (open - mouth) * Math.min(1, step * 22);
 
       if (now > nextBlink) {
@@ -559,9 +554,9 @@ export default function Guide() {
             </>
           ) : (
             // The captions repeat what the page says, so screen readers skip them.
-            <p key={caption.id} aria-hidden="true">
-              {caption.words.map(({ word, start }, i) => (
-                <span key={i} style={{ animationDelay: `${start * caption.seconds}s` }}>{word} </span>
+            <p key={caption.id} data-line={caption.id} aria-hidden="true">
+              {caption.words.map((word, i) => (
+                <span key={i}>{word} </span>
               ))}
             </p>
           )}

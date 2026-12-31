@@ -5,7 +5,7 @@
 // Only say things the page already says. Pika is a storyteller: the lines form one story
 // about the work, told warmly and straight to the visitor. Pika says hello once, and does not explain itself.
 //
-// Every line is a recording in public/guide/<id>.mp3. After changing any text, run
+// Every line is a recording in public/guide/. After changing any text, run
 // scripts/guide-voice.py to record it again (see README).
 export const stops = [
   {
