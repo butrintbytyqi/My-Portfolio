@@ -14,7 +14,7 @@ White canvas, small quiet type, and a few large rounded objects:
 
 - **Typeface** (self-hosted via [Fontsource](https://fontsource.org), zero external requests): [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk) throughout, with ink against gray for hierarchy
 - **Accent**: International Klein Blue `#002FA7`
-- **Motion**: the dot mark in the opening screen (`DotMark.jsx`), the project carousel, and the About text (`Statement.jsx`). The dot mark stays still for visitors who prefer reduced motion
+- **Motion**: the dot mark in the opening screen (`DotMark.jsx`), the project carousel, and the About text (`Statement.jsx`), and Pika, the guide (`Guide.jsx`). The dot mark stays still for visitors who prefer reduced motion
 
 Tokens live in `src/styles/tokens.css`; each component has a sibling stylesheet.
 
@@ -23,6 +23,15 @@ Tokens live in `src/styles/tokens.css`; each component has a sibling stylesheet.
 All copy lives in plain data modules under `src/data/` (`profile`, `about`, `experience`, `projects`, `background`, `skills`, `nav`). Updating the site (adding a role or a skill) is a data-only edit; a new project also needs artwork. The numbers in the opening screen are `stats` in `profile.js`. The downloadable CV is `public/ButrintBytyqiCV.pdf`.
 
 Projects live in `src/data/projects.js`. `projects` is the ordered selected work and `earlierProjects` fills the collapsed "Earlier projects" list. Every entry there needs a unique `id` for its link and artwork under the same `id` in `ProjectTile.jsx`. The first three also get a card with a drawing from `ProjectDiagram.jsx`. Each entry needs a title, description, stack, and status. `year`, `live`, `github`, `caseStudy`, and the short detail lines `role`, `challenge`, and `outcome` are optional and only render when they have text, so leave out anything that is not verified.
+
+## Pika, the talking guide
+
+A drop of water that hops from section to section and explains the page out loud, with captions. Browsers only allow sound after a click, so Pika asks first. Visitors can mute it from the menu bar or hide it, and hiding is remembered.
+
+- `src/data/guide.js`: what Pika says and where it sits. When facts on the page change, check these lines too
+- `public/guide/`: one recording per line, made with the open source voice model Kokoro
+- `scripts/guide-voice.py`: records every line again. Run it after changing any line. Setup is described at the top of the file
+- `src/lib/drop.js`: draws the drop with WebGL
 
 ## Case studies
 

@@ -130,3 +130,13 @@
 .nav__social a:hover {
   color: var(--accent);
 }
+
+.nav__slot {
+  display: contents;
+}
+
+@media (max-width: 400px) {
+  .nav__contact {
+    display: none;
+  }
+}

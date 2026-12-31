@@ -49,7 +49,9 @@ export default function Nav() {
           {open ? 'Close' : 'Menu'}
           <span className={`nav__lines ${open ? 'nav__lines--open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="#contact" className="nav__pill" onClick={close}>Contact</a>
+        {/* Guide.jsx puts its sound button here. */}
+        <span id="guide-control" className="nav__slot" />
+        <a href="#contact" className="nav__pill nav__contact" onClick={close}>Contact</a>
       </div>
 
       <nav id="menu" className={`nav__menu ${open ? 'nav__menu--open' : ''}`} aria-label="Sections">
