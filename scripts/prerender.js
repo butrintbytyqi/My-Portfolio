@@ -5,8 +5,6 @@ import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { createServer } from 'vite';
 
-const showDrafts = process.env.VITE_SHOW_DRAFTS === 'true';
-
 const vite = await createServer({
   server: { middlewareMode: true, hmr: false, ws: false },
   appType: 'custom',
@@ -32,7 +30,7 @@ try {
     await prerender(
       `case-studies/${slug}/index.html`,
       `<div id="root" data-case-study="${slug}"></div>`,
-      createElement(CaseStudy, { slug, showDrafts })
+      createElement(CaseStudy, { slug })
     );
   }
 } finally {

@@ -3,10 +3,7 @@
 //
 // Everything here follows projects.js, experience.js, the CV, or figures Butrint
 // confirmed in December 2026 (setup time, number of restaurants, the
-// interactive plan and user accounts in Diane’s Table, every `why`), except the draft
-// fields below. Drafts never show on the published site (see README):
-//   guess        a likely reason that is NOT confirmed. Rename to `why` once it is.
-//   missing      facts that would make the case study stronger.
+// interactive plan and user accounts in Diane’s Table, every `why`).
 export const caseStudies = {
   dianedigital: {
     summary:
@@ -30,7 +27,6 @@ export const caseStudies = {
       {
         title: 'Payment comes before provisioning',
         text: 'An environment is only provisioned once the customer’s first payment is recorded.',
-        guess: 'Servers and databases are only paid for and maintained for customers who have committed.',
       },
       {
         title: 'Provisioning runs as queued jobs',
@@ -45,7 +41,6 @@ export const caseStudies = {
     ],
     outcome:
       'Fully adding a customer takes about three minutes. The complete flow was tested on a production host: client creation, payment, provisioning, administrator setup, support access, renewal, and archive.',
-    missing: ['How long setting up a customer took by hand', 'How many environments it has provisioned'],
   },
 
   'dora-finance': {
@@ -75,7 +70,6 @@ export const caseStudies = {
       {
         title: 'Cash and bank payments in one ledger',
         text: 'Payments are recorded in a cash and bank ledger, in the same system as invoices and payroll.',
-        guess: 'Reports can then rely on what was actually paid, not only on what was invoiced.',
       },
       {
         title: 'Hosting on Hetzner Cloud',
@@ -84,7 +78,6 @@ export const caseStudies = {
       },
     ],
     outcome: 'DORA Finance is in production.',
-    missing: ['How many businesses or staff use it', 'What staff used before, and what became faster', 'Which hosting options were compared'],
   },
 
   'dianes-table': {
@@ -123,6 +116,5 @@ export const caseStudies = {
     ],
     outcome:
       'Six restaurants use Diane’s Table as of December 2026. It is in production, with release and rollback capabilities for its client installations.',
-    missing: ['How many reservations it has handled'],
   },
 };

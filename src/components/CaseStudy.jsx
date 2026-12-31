@@ -18,7 +18,7 @@ function Section({ title, children }) {
   );
 }
 
-export default function CaseStudy({ slug, showDrafts }) {
+export default function CaseStudy({ slug }) {
   const study = caseStudies[slug];
   const project = projectFor(slug);
   const slugs = Object.keys(caseStudies);
@@ -41,13 +41,6 @@ export default function CaseStudy({ slug, showDrafts }) {
       </header>
 
       <main className="container">
-        {showDrafts && (
-          <p className="case__draft case__banner">
-            Draft view. Boxes with a dashed outline are unconfirmed or missing, and do not appear on
-            the published site.
-          </p>
-        )}
-
         <div className="case__intro">
           <p className="case__kicker">Case study</p>
           <h1 className="case__title">{project.title}</h1>
@@ -84,12 +77,6 @@ export default function CaseStudy({ slug, showDrafts }) {
                 <h3>{decision.title}</h3>
                 <p>{decision.text}</p>
                 {decision.why && <p>{decision.why}</p>}
-                {showDrafts && decision.guess && (
-                  <p className="case__draft">
-                    <span className="case__label">Guess, please confirm</span>
-                    {decision.guess}
-                  </p>
-                )}
               </li>
             ))}
           </ul>
@@ -97,16 +84,6 @@ export default function CaseStudy({ slug, showDrafts }) {
 
         <Section title="Outcome">
           <p className="case__lead">{study.outcome}</p>
-          {showDrafts && study.missing?.length > 0 && (
-            <div className="case__draft">
-              <span className="case__label">Would make this stronger</span>
-              <ul>
-                {study.missing.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          )}
         </Section>
       </main>
 
