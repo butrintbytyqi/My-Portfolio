@@ -58,8 +58,8 @@ export const stops = [
   {
     section: '#contact',
     lines: [
-      { id: 'contact', at: '.contact__form', side: 'above', along: 0.62, text: 'That’s the tour! If you have a project, a role, or an idea, write to Butrint right here.' },
-      { id: 'bye', at: '.contact__form', side: 'above', along: 0.62, text: 'I’ll wait with you. Take your time, I evaporate very slowly.' },
+      { id: 'contact', at: '.contact__form-wrap', side: 'above', along: 0.62, text: 'That’s the tour! If you have a project, a role, or an idea, write to Butrint right here.' },
+      { id: 'bye', at: '.contact__form-wrap', side: 'above', along: 0.62, text: 'I’ll wait with you. Take your time, I evaporate very slowly.' },
     ],
   },
 ];

@@ -62,12 +62,72 @@
   flex-wrap: wrap;
 }
 
-.contact__status {
-  color: var(--gray-500);
+.contact__actions .pill[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: default;
 }
 
-.contact__status--error {
+.contact__alert {
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--lift);
+  overflow-wrap: anywhere;
+  scroll-margin-block: var(--s6);
+  animation: alert-in 0.3s ease-out;
+}
+
+/* Takes the form's place at about the same height, so the page doesn't jump. */
+.contact__alert--sent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 430px;
+  padding: var(--s8) var(--s6);
+  text-align: center;
+}
+
+.contact__alert--sent h3 {
+  margin-top: var(--s8);
+  font-size: var(--text-h2);
+  outline: none;
+  scroll-margin-block: 200px;
+}
+
+.contact__alert--sent p {
+  margin-block: var(--s2) var(--s6);
+}
+
+.contact__address {
+  color: var(--ink);
+}
+
+.contact__again {
+  min-height: 44px;
+  border-width: 0 0 1px;
+  background: none;
+  cursor: pointer;
+}
+
+.contact__again:hover {
   color: var(--accent);
+}
+
+.contact__alert--failed {
+  display: flex;
+  gap: var(--s4);
+  padding: var(--s4);
+}
+
+.contact__alert--failed p {
+  margin-block: var(--s1) var(--s2);
+}
+
+@keyframes alert-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 @media (max-width: 720px) {
