@@ -46,6 +46,12 @@ function timeWords(text) {
   });
 }
 
+// An element's background as [red, green, blue] from 0 to 1, or white if it has none.
+function colorOf(element) {
+  const [r, g, b, a = 1] = getComputedStyle(element).backgroundColor.match(/[\d.]+/g)?.map(Number) ?? [];
+  return b === undefined || a === 0 ? [1, 1, 1] : [r / 255, g / 255, b / 255];
+}
+
 const clamp = (value, low, high) => Math.min(Math.max(value, low), Math.max(low, high));
 
 export default function Guide() {
@@ -95,6 +101,12 @@ export default function Guide() {
     let hop = null; // { from, start, time, height }
     let squash = 0;
     let squashSpeed = 0;
+    let tip = 0; // how far the tip trails behind, on a spring of its own
+    let tipSpeed = 0;
+    let ripple = 0;
+    let air = 0;
+    let ground = [1, 1, 1]; // color under Pika, which shows through the water
+    let groundTarget = ground;
     let mouth = 0;
     let pointer = null;
     let nextBlink = 2000;
@@ -183,6 +195,7 @@ export default function Guide() {
       if (!element) return;
       if (anchor?.element === element && anchor.side === side) return;
       anchor = { side, along, element };
+      groundTarget = side === 'top' ? colorOf(element) : [1, 1, 1];
       const target = perch();
       const distance = Math.hypot(target.x - spot.x, target.y - spot.y);
       if (calm || distance < 24) return;
@@ -361,6 +374,7 @@ export default function Guide() {
         if (t === 1) {
           hop = null;
           squashSpeed += 7;
+          ripple = 1;
           splash();
           plip();
         }
@@ -391,7 +405,19 @@ export default function Guide() {
         setTimeout(() => pika.classList.remove('pika--blink'), 130);
         nextBlink = now + 2200 + Math.random() * 3200;
       }
-      drop.draw(calm ? 0 : now / 1000, spot.vx, spot.vy, mouth);
+      // The tip swings after the body and overshoots when Pika stops.
+      const pulled = clamp(spot.vx / 2600, -0.42, 0.42);
+      tipSpeed += ((pulled - tip) * 190 - tipSpeed * 9) * step;
+      tip = clamp(tip + tipSpeed * step, -0.5, 0.5);
+      const speed = Math.min(Math.hypot(spot.vx, spot.vy) / 2200, 0.6);
+      ripple = Math.max(ripple * Math.exp(-step * 3.2), speed);
+      air += ((hop ? 1 : 0) - air) * Math.min(1, step * 14);
+      ground = ground.map((value, i) => value + (groundTarget[i] - value) * Math.min(1, step * 8));
+      drop.draw(
+        calm
+          ? { seconds: 0, tip: 0, ripple: 0, voice: 0, air: 0, ground }
+          : { seconds: now / 1000, tip, ripple, voice: mouth, air, ground }
+      );
       place();
     };
 

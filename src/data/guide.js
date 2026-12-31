@@ -33,6 +33,7 @@ export const stops = [
     section: '#about',
     lines: [
       { id: 'about', at: '.statement', side: 'above', text: 'The short version? From the first database table to the running server, Butrint works on all of it.' },
+      { id: 'character', at: '.character', side: 'above', along: 0.75, text: 'And this is the person behind it. Anyone can say nice things about themselves, so each one here comes with a reason to believe it.' },
     ],
   },
   {

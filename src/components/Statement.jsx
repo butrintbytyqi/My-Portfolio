@@ -49,6 +49,16 @@ export default function Statement() {
       <p className="quiet statement__languages">
         {about.languages.map(({ name, level }) => `${name} (${level.toLowerCase()})`).join(', ')}
       </p>
+
+      <h3 className="character__heading">What you can count on</h3>
+      <ul className="character">
+        {about.character.map(({ claim, proof }) => (
+          <li key={claim}>
+            <strong>{claim}</strong>
+            <p className="quiet">{proof}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
