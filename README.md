@@ -27,7 +27,7 @@ Projects live in `src/data/projects.js`. `projects` is the ordered selected work
 
 ## Pika, the talking guide
 
-A drop of water that hops from section to section and explains the page out loud, with captions. Browsers only allow sound after a click, so Pika asks first. Visitors can mute it from the menu bar or hide it, and hiding is remembered.
+A drop of water that hops from section to section and explains the page out loud, with captions. Browsers only allow sound after a click, so Pika asks first. With sound on, captions are off until the visitor presses CC in the menu bar. With sound off, they always show. Visitors can mute it from the menu bar or hide it, and hiding is remembered.
 
 - `src/data/guide.js`: what Pika says and where it sits. When facts on the page change, check these lines too
 - `public/guide/`: one recording per line, made with the open source voice model Kokoro. The file name changes with the recording, and `src/data/guideVoice.json` holds when each word is said. `npm test` fails if a caption and its recording differ
