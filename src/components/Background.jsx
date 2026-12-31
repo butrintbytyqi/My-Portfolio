@@ -2,49 +2,38 @@ import SectionHeader from './SectionHeader';
 import { education, recognition, additional } from '../data/background';
 import './Background.css';
 
+const COLUMNS = [
+  [
+    'Education',
+    education.map((entry) => ({
+      title: entry.degree,
+      by: entry.school,
+      when: `${entry.period} · ${entry.location}`,
+      note: entry.note,
+    })),
+  ],
+  ['Recognition', recognition.map((entry) => ({ ...entry, by: entry.issuer, when: entry.year }))],
+  ['Additional', additional.map((entry) => ({ ...entry, by: entry.issuer, when: entry.year }))],
+];
+
 export default function Background() {
   return (
-    <section id="background" className="background">
-      <div className="container">
-        <SectionHeader number="04" label="Background" title="Education & recognition" />
-        <div className="grid bg__grid">
-          <div className="bg__block">
-            <h3 className="mono-label bg__label">Education</h3>
-            {education.map((entry) => (
-              <article key={entry.degree} className="bg__entry">
-                <p className="bg__title">{entry.degree}</p>
-                <p className="bg__issuer">{entry.school}</p>
-                <p className="mono-label bg__year">
-                  {entry.period} · {entry.location}
-                </p>
-                {entry.note && <p className="bg__note">{entry.note}</p>}
+    <section id="background" className="container">
+      <SectionHeader number="04" title="Education & recognition" />
+      <div className="bg">
+        {COLUMNS.map(([label, entries]) => (
+          <div className="bg__panel" key={label}>
+            <h3 className="quiet">{label}</h3>
+            {entries.map((entry) => (
+              <article key={entry.title}>
+                <h4>{entry.title}</h4>
+                <p>{entry.by}</p>
+                <p className="quiet">{entry.when}</p>
+                {entry.note && <p className="quiet bg__note">{entry.note}</p>}
               </article>
             ))}
           </div>
-
-          <div className="bg__block">
-            <h3 className="mono-label bg__label">Recognition</h3>
-            {recognition.map((entry) => (
-              <article key={entry.title} className="bg__entry">
-                <p className="bg__title">{entry.title}</p>
-                <p className="bg__issuer">{entry.issuer}</p>
-                <p className="mono-label bg__year">{entry.year}</p>
-                {entry.note && <p className="bg__note">{entry.note}</p>}
-              </article>
-            ))}
-          </div>
-
-          <div className="bg__block">
-            <h3 className="mono-label bg__label">Additional</h3>
-            {additional.map((entry) => (
-              <article key={entry.title} className="bg__entry">
-                <p className="bg__title">{entry.title}</p>
-                <p className="bg__issuer">{entry.issuer}</p>
-                <p className="mono-label bg__year">{entry.year}</p>
-              </article>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   );

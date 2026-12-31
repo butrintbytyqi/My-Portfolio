@@ -12,8 +12,15 @@ export const profile = {
   github: 'https://github.com/butrintbytyqi',
   linkedin: 'https://www.linkedin.com/in/butrint-bytyqi-37859a235/',
   cvUrl: 'ButrintBytyqiCV.pdf',
-  meta: [
-    { label: 'Currently', value: 'DORA Consulting · Software Engineer' },
-    { label: 'Studying', value: 'TU Wien, MSc' },
+  intro: 'Software engineer at DORA Consulting in Vienna.',
+  introMore:
+    'Studying for an MSc in Software Engineering & Internet Computing at TU Wien. Previously founding AI systems engineer at Attanda.',
+  // Shown in the opening screen. The first two were confirmed in December 2026
+  // (see caseStudies.js), so update them when they change.
+  stats: [
+    { label: 'Restaurants using Diane’s Table', value: '6' },
+    { label: 'Minutes to add a DianeDigital customer', value: '~3' },
+    { label: 'Products in production', value: '2' },
+    { label: 'IDEA TO SCALE startup competition', value: '1st' },
   ],
 };

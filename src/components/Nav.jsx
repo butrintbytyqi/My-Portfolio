@@ -1,115 +1,74 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
 import { navItems } from '../data/nav';
+import { profile } from '../data/profile';
 import './Nav.css';
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('');
+  const navRef = useRef(null);
   const toggleRef = useRef(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    const sections = navItems
-      .map((item) => document.getElementById(item.id))
-      .filter(Boolean);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: '-35% 0px -60% 0px' }
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [open]);
+  const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return undefined;
     const onKeyDown = (event) => {
       if (event.key !== 'Escape') return;
-      setOpen(false);
-      // Focus may be on a link inside the overlay, which is about to be hidden.
+      close();
+      // Focus may be on a link inside the menu, which is about to be hidden.
       toggleRef.current?.focus();
     };
+    const onOutside = (event) => {
+      if (!navRef.current?.contains(event.target)) close();
+    };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onOutside);
+    document.addEventListener('focusin', onOutside);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onOutside);
+      document.removeEventListener('focusin', onOutside);
+    };
   }, [open]);
 
   return (
-    <>
-      <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
-        <div className="container nav__inner">
-          <a href="#top" className="nav__name" onClick={() => setOpen(false)}>
-            Butrint Bytyqi
-          </a>
-
-          <nav className="nav__links" aria-label="Sections">
-            {navItems.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className={`mono-label nav__link ${active === item.id ? 'nav__link--active' : ''}`}
-              >
-                {item.label}
-                {active === item.id && (
-                  <motion.span layoutId="nav-underline" className="nav__underline" />
-                )}
-              </a>
-            ))}
-          </nav>
-
-          <button
-            ref={toggleRef}
-            type="button"
-            className="mono-label nav__toggle"
-            onClick={() => setOpen(!open)}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-          >
-            {open ? 'Close' : 'Menu'}
-          </button>
-        </div>
-      </header>
-
-      {/* Kept outside <header>: the scrolled header's backdrop-filter would
-          otherwise become this fixed overlay's containing block, collapsing it
-          to the height of the bar instead of the viewport. */}
-      <div id="mobile-nav" className={`nav__overlay ${open ? 'nav__overlay--open' : ''}`}>
-        <nav aria-label="Sections">
-          <ol className="container nav__overlay-list">
-            {navItems.map((item) => (
-              <li key={item.id} className="nav__overlay-item">
-                <span className="mono-label nav__overlay-number" aria-hidden="true">
-                  {item.number}
-                </span>
-                <a
-                  href={`#${item.id}`}
-                  className="nav__overlay-link"
-                  onClick={() => setOpen(false)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+    <header className="nav" ref={navRef}>
+      <div className="nav__bar">
+        <a href="#top" className="nav__pill nav__home" aria-label="Back to top" onClick={close}>
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M3.5 9 10 3.5 16.5 9v7.5h-4.5v-4.5h-4v4.5H3.5z" />
+          </svg>
+        </a>
+        <button
+          ref={toggleRef}
+          type="button"
+          className="nav__pill nav__toggle"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls="menu"
+        >
+          {open ? 'Close' : 'Menu'}
+          <span className={`nav__lines ${open ? 'nav__lines--open' : ''}`} aria-hidden="true" />
+        </button>
+        <a href="#contact" className="nav__pill" onClick={close}>Contact</a>
       </div>
-    </>
+
+      <nav id="menu" className={`nav__menu ${open ? 'nav__menu--open' : ''}`} aria-label="Sections">
+        <ol>
+          {navItems.map((item) => (
+            <li key={item.id}>
+              <a href={`#${item.id}`} className="nav__link" onClick={close}>
+                <span className="quiet" aria-hidden="true">{item.number}</span>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ol>
+        <ul className="nav__social">
+          <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+          <li><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          <li><a href={profile.cvUrl} download="ButrintBytyqiCV.pdf">CV ↓</a></li>
+        </ul>
+      </nav>
+    </header>
   );
 }

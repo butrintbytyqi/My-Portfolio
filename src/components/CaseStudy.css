@@ -7,9 +7,7 @@
 }
 
 .case__name {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.3125rem;
+  font-weight: 500;
 }
 
 .case__back {
@@ -26,14 +24,14 @@
 }
 
 .case__title {
-  font-family: var(--font-display);
-  font-size: var(--text-display);
-  line-height: 1;
+  font-size: var(--text-title);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   margin-top: var(--s4);
 }
 
 .case__summary {
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-size: var(--text-lg);
   line-height: 1.45;
   max-width: 44ch;
   margin-top: var(--s6);
@@ -64,8 +62,7 @@
 }
 
 .case__heading {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-size: var(--text-lg);
 }
 
 .case__lead {
@@ -105,8 +102,7 @@
   border: 1px solid var(--accent);
   border-radius: 50%;
   color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: var(--text-mono);
+  font-size: var(--text-sm);
 }
 
 .case__steps li:not(:last-child)::after {
@@ -138,7 +134,7 @@
   padding: var(--s3) var(--s4);
 }
 
-.case__draft .mono-label {
+.case__draft .case__label {
   display: block;
   color: var(--accent);
   margin-bottom: var(--s1);
@@ -160,13 +156,12 @@
   padding-block: var(--s12) var(--s16);
 }
 
-.case__footer .mono-label {
+.case__footer .case__label {
   color: var(--gray-500);
 }
 
 .case__next {
   display: block;
-  font-family: var(--font-display);
   font-size: var(--text-h2);
   line-height: 1.1;
 }

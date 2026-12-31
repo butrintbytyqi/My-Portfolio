@@ -1,28 +1,25 @@
-/* Design tokens: editorial/Swiss system */
+/* Design tokens: white canvas, small quiet type, soft rounded objects */
 :root {
   /* color */
-  --paper: #FAF9F6;
+  --paper: #FFFFFF;
   --surface: #FFFFFF;
-  --ink: #131311;
-  --gray-700: #43433F;
-  --gray-500: #6F6F68;
-  --gray-300: #B9B8AF;
-  --rule: #E3E1DA;
+  --panel: #F4F4F1;
+  --ink: #161615;
+  --gray-700: #454541;
+  --gray-500: #6C6C67;
+  --gray-300: #C4C4BD;
+  --rule: #E9E9E5;
   --accent: #002FA7; /* International Klein Blue */
 
-  /* type families */
-  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  /* type: one family, set small; hierarchy comes from ink against gray */
   --font-body: 'Schibsted Grotesk Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  /* type scale (fluid) */
-  --text-display: clamp(3rem, 7vw + 1rem, 7rem);
-  --text-h2: clamp(2rem, 3vw + 1rem, 3.25rem);
-  --text-h3: 1.375rem;
+  /* type scale */
+  --text-title: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --text-h2: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
   --text-lg: 1.1875rem;
-  --text-base: 1.0625rem;
-  --text-sm: 0.9375rem;
-  --text-mono: 0.8125rem;
+  --text-base: 1rem;
+  --text-sm: 0.875rem;
 
   /* spacing (4px base) */
   --s1: 4px;
@@ -34,18 +31,21 @@
   --s12: 48px;
   --s16: 64px;
   --s24: 96px;
-  --s32: 128px;
-  --section-pad: clamp(6rem, 10vw, 10rem);
+  --section-pad: clamp(6rem, 16vh, 11rem);
+
+  /* shape */
+  --radius: 20px;
+  --lift: 0 0 0 1px rgb(22 22 21 / 0.06), 0 6px 20px rgb(22 22 21 / 0.07);
 
   /* layout */
-  --container-max: 1160px;
-  --container-pad: clamp(20px, 4vw, 48px);
+  --container-max: 1360px;
+  --container-pad: clamp(20px, 4.5vw, 64px);
   --grid-gap: clamp(16px, 2vw, 32px);
-  --nav-height: 64px;
+  --nav-height: 72px;
 }
 
 @media (max-width: 720px) {
   :root {
-    --section-pad: 4rem;
+    --section-pad: 5rem;
   }
 }

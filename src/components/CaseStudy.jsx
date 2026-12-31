@@ -35,7 +35,7 @@ export default function CaseStudy({ slug, showDrafts }) {
     <>
       <header className="container case__bar">
         <a href={HOME} className="case__name">{profile.name}</a>
-        <a href={`${HOME}#work`} className="mono-label case__back">
+        <a href={`${HOME}#work`} className="case__back">
           <span aria-hidden="true">←</span> All work
         </a>
       </header>
@@ -49,13 +49,13 @@ export default function CaseStudy({ slug, showDrafts }) {
         )}
 
         <div className="case__intro">
-          <p className="mono-label case__kicker">Case study</p>
+          <p className="case__kicker">Case study</p>
           <h1 className="case__title">{project.title}</h1>
           <p className="case__summary">{study.summary}</p>
           <dl className="case__facts">
             {facts.map(([label, value]) => (
               <div key={label}>
-                <dt className="mono-label">{label}</dt>
+                <dt className="case__label">{label}</dt>
                 <dd>{value}</dd>
               </div>
             ))}
@@ -86,7 +86,7 @@ export default function CaseStudy({ slug, showDrafts }) {
                 {decision.why && <p>{decision.why}</p>}
                 {showDrafts && decision.guess && (
                   <p className="case__draft">
-                    <span className="mono-label">Guess, please confirm</span>
+                    <span className="case__label">Guess, please confirm</span>
                     {decision.guess}
                   </p>
                 )}
@@ -99,7 +99,7 @@ export default function CaseStudy({ slug, showDrafts }) {
           <p className="case__lead">{study.outcome}</p>
           {showDrafts && study.missing?.length > 0 && (
             <div className="case__draft">
-              <span className="mono-label">Would make this stronger</span>
+              <span className="case__label">Would make this stronger</span>
               <ul>
                 {study.missing.map((item) => (
                   <li key={item}>{item}</li>
@@ -112,12 +112,12 @@ export default function CaseStudy({ slug, showDrafts }) {
 
       <footer className="container case__footer">
         <a href={`${HOME}${pathFor(nextSlug)}`}>
-          <span className="mono-label">Next case study</span>
+          <span className="case__label">Next case study</span>
           <span className="case__next">
             {projectFor(nextSlug).title} <span aria-hidden="true">→</span>
           </span>
         </a>
-        <a className="mono-label case__back" href={`mailto:${profile.email}`}>Email me</a>
+        <a className="case__back" href={`mailto:${profile.email}`}>Email me</a>
       </footer>
     </>
   );

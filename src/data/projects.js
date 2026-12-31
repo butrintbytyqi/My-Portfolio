@@ -1,7 +1,7 @@
 // Selected work, in display order. Statuses: 'Production' | 'In Development' | 'Completed' | 'Demo' | 'Prototype'
-// `id` is the link target for a project (#dianedigital). The opening screen links to the first three.
-// The first three (featuredProjects) are shown large, each with a drawing from
-// ProjectDiagram.jsx, and the others as short rows.
+// `id` is the link target for a project (#dianedigital). Every project is in the carousel and has its
+// artwork in ProjectTile.jsx. The first three (featuredProjects) also get a card with
+// a drawing from ProjectDiagram.jsx.
 // Optional fields: year, live, github, caseStudy, and short detail lines (role, challenge, outcome).
 // A field is only shown when it has text, so leave out anything that is not verified.
 // caseStudy is a page address; its text lives in caseStudies.js.
@@ -88,7 +88,6 @@ export const projects = [
 ];
 
 export const featuredProjects = projects.slice(0, 3);
-export const otherProjects = projects.slice(3);
 
 // Older work, shown in a collapsed list below the selected projects.
 export const earlierProjects = [

@@ -6,24 +6,23 @@ Personal portfolio of Butrint Bytyqi, software engineer working on AI systems, f
 
 - **React 18** + **Vite**: one main page plus a page for each case study, no router
 - **Hand-rolled CSS**: design tokens + plain component stylesheets, no UI framework
-- **framer-motion**: the sliding nav underline indicator
 - **Resend**: contact form delivery, through a Netlify Function
 
 ## Design
 
-Editorial / Swiss-inspired system:
+White canvas, small quiet type, and a few large rounded objects:
 
-- **Typefaces** (self-hosted via [Fontsource](https://fontsource.org), zero external requests): [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) for display, [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk) for body, [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) for meta labels
-- **Accent**: International Klein Blue `#002FA7` on warm off-white paper
-- Numbered sections, hairline rules, asymmetric 12-column grid
+- **Typeface** (self-hosted via [Fontsource](https://fontsource.org), zero external requests): [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk) throughout, with ink against gray for hierarchy
+- **Accent**: International Klein Blue `#002FA7`
+- **Motion**: the dot mark in the opening screen (`DotMark.jsx`), the project carousel, and the About text (`Statement.jsx`). The dot mark stays still for visitors who prefer reduced motion
 
 Tokens live in `src/styles/tokens.css`; each component has a sibling stylesheet.
 
 ## Content
 
-All copy lives in plain data modules under `src/data/` (`profile`, `about`, `experience`, `projects`, `background`, `skills`, `nav`). Updating the site (adding a role, a project, a skill) is a data-only edit; no component changes needed. The downloadable CV is `public/ButrintBytyqiCV.pdf`.
+All copy lives in plain data modules under `src/data/` (`profile`, `about`, `experience`, `projects`, `background`, `skills`, `nav`). Updating the site (adding a role or a skill) is a data-only edit; a new project also needs artwork. The numbers in the opening screen are `stats` in `profile.js`. The downloadable CV is `public/ButrintBytyqiCV.pdf`.
 
-Projects live in `src/data/projects.js`. `projects` is the ordered selected work and `earlierProjects` fills the collapsed "Earlier projects" list. The first three entries of `projects` are also linked from the opening screen, and each entry there needs a unique `id` for its link. Each entry needs a title, description, stack, and status. `year`, `live`, `github`, `caseStudy`, and the short detail lines `role`, `challenge`, and `outcome` are optional and only render when they have text, so leave out anything that is not verified.
+Projects live in `src/data/projects.js`. `projects` is the ordered selected work and `earlierProjects` fills the collapsed "Earlier projects" list. Every entry there needs a unique `id` for its link and artwork under the same `id` in `ProjectTile.jsx`. The first three also get a card with a drawing from `ProjectDiagram.jsx`. Each entry needs a title, description, stack, and status. `year`, `live`, `github`, `caseStudy`, and the short detail lines `role`, `challenge`, and `outcome` are optional and only render when they have text, so leave out anything that is not verified.
 
 ## Case studies
 
