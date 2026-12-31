@@ -9,25 +9,28 @@ import './Guide.css';
 
 // Pika, a drop of water that hops down the page with the visitor and explains it.
 // Browsers only play sound after a click, so Pika asks first. Until then, and with
-// sound off, the same lines run as captions.
+// sound off, the same lines run as captions. With sound on, captions are off until the
+// visitor turns them on with the CC button.
 
 const HIDDEN_KEY = 'pika-hidden';
+const CAPTIONS_KEY = 'pika-captions';
 const ASK = 'Oh, hi! Shall I show you around?';
 const recording = (id) => `guide/${voice[id].file}`;
 
-const remembersHidden = () => {
+// Storage can be blocked. Pika then simply forgets the choice on the next visit.
+const remembers = (key) => {
   try {
-    return localStorage.getItem(HIDDEN_KEY) === '1';
+    return localStorage.getItem(key) === '1';
   } catch {
     return false;
   }
 };
-const rememberHidden = (hidden) => {
+const remember = (key, on) => {
   try {
-    if (hidden) localStorage.setItem(HIDDEN_KEY, '1');
-    else localStorage.removeItem(HIDDEN_KEY);
+    if (on) localStorage.setItem(key, '1');
+    else localStorage.removeItem(key);
   } catch {
-    // Storage can be blocked. Pika then simply comes back on the next visit.
+    // See above
   }
 };
 
@@ -40,8 +43,9 @@ function colorOf(element) {
 const clamp = (value, low, high) => Math.min(Math.max(value, low), Math.max(low, high));
 
 export default function Guide() {
-  const [mode, setMode] = useState(() => (remembersHidden() ? 'hidden' : 'ask')); // ask, sound, quiet, hidden
+  const [mode, setMode] = useState(() => (remembers(HIDDEN_KEY) ? 'hidden' : 'ask')); // ask, sound, quiet, hidden
   const [caption, setCaption] = useState(null);
+  const [captionsOn, setCaptionsOn] = useState(() => remembers(CAPTIONS_KEY)); // while sound is on
   const [slot, setSlot] = useState(null);
   const pikaRef = useRef(null);
   const canvasRef = useRef(null);
@@ -220,8 +224,9 @@ export default function Guide() {
       audio.src = recording(next.id);
       audio.onended = () => line === current && finish();
       audio.play().catch(() => {
-        // Blocked or missing: carry on as captions.
+        // Blocked or missing: carry on as captions, also when they are switched off.
         if (line === current) {
+          setCaption((shownNow) => shownNow && { ...shownNow, needed: true });
           current.withAudio = false;
           current.startedAt = performance.now();
         }
@@ -481,33 +486,51 @@ export default function Guide() {
     api.audio ??= new Audio();
     setMode('sound');
     modeRef.current = 'sound';
-    rememberHidden(false);
+    remember(HIDDEN_KEY, false);
     if (shown) api.toSound();
   };
   const soundOff = () => {
     setMode('quiet');
     apiRef.current.toQuiet();
   };
+  const toggleCaptions = () => {
+    setCaptionsOn(!captionsOn);
+    remember(CAPTIONS_KEY, !captionsOn);
+  };
   const hide = () => {
     setCaption(null);
     setMode('hidden');
-    rememberHidden(true);
+    remember(HIDDEN_KEY, true);
   };
 
   const control = slot &&
     createPortal(
-      <button
-        type="button"
-        ref={glass}
-        className="glass nav__pill nav__home"
-        aria-label={mode === 'sound' ? 'Turn the guide’s voice off' : 'Turn the guide’s voice on'}
-        onClick={mode === 'sound' ? soundOff : soundOn}
-      >
-        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-          <path d="M3.5 7.8v4.4h2.7l3.8 3.1V4.7L6.2 7.8z" />
-          <path d={mode === 'sound' ? 'M12.8 7.6a3.4 3.4 0 0 1 0 4.8M15 5.5a6.4 6.4 0 0 1 0 9' : 'm13 8 4 4m0-4-4 4'} />
-        </svg>
-      </button>,
+      <>
+        <button
+          type="button"
+          ref={glass}
+          className="glass nav__pill nav__home"
+          aria-label={mode === 'sound' ? 'Turn the guide’s voice off' : 'Turn the guide’s voice on'}
+          onClick={mode === 'sound' ? soundOff : soundOn}
+        >
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M3.5 7.8v4.4h2.7l3.8 3.1V4.7L6.2 7.8z" />
+            <path d={mode === 'sound' ? 'M12.8 7.6a3.4 3.4 0 0 1 0 4.8M15 5.5a6.4 6.4 0 0 1 0 9' : 'm13 8 4 4m0-4-4 4'} />
+          </svg>
+        </button>
+        {mode === 'sound' && (
+          <button
+            ref={glass}
+            type="button"
+            className="glass nav__pill nav__home nav__captions"
+            aria-label="Captions"
+            aria-pressed={captionsOn}
+            onClick={toggleCaptions}
+          >
+            CC
+          </button>
+        )}
+      </>,
       slot
     );
 
@@ -535,7 +558,7 @@ export default function Guide() {
         </svg>
       </button>
 
-      {(mode === 'ask' || caption) && (
+      {(mode === 'ask' || (caption && (mode === 'quiet' || captionsOn || caption.needed))) && (
         <div
           ref={(bubble) => {
             bubbleRef.current = bubble;

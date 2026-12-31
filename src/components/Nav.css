@@ -131,8 +131,27 @@
   display: contents;
 }
 
+.nav__captions {
+  color: var(--gray-500);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.nav__captions[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+
 @media (max-width: 400px) {
   .nav__contact {
+    display: none;
+  }
+}
+
+/* The captions button takes the home button's place, which keeps room for Pika. */
+@media (max-width: 480px) {
+  .nav__bar:has(.nav__captions) [href='#top'] {
     display: none;
   }
 }
