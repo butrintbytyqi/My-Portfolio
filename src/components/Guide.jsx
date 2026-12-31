@@ -12,7 +12,7 @@ import './Guide.css';
 // sound off, the same lines run as captions.
 
 const HIDDEN_KEY = 'pika-hidden';
-const ASK = 'I’m Pika. Shall I explain this page?';
+const ASK = 'I’m Pika. I talk. Is that all right?';
 const recording = (id) => `guide/${id}.mp3`;
 
 const remembersHidden = () => {

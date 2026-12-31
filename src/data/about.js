@@ -1,6 +1,6 @@
 export const about = {
   paragraphs: [
-    'I’m a software engineer in Vienna. I build AI systems and full stack web applications, and I work on a project from database design and APIs through to containers, hosting, and production operation. I currently design and develop SaaS products and client applications at DORA Consulting, and I’m studying for an MSc in Software Engineering & Internet Computing at TU Wien.',
+    'I’m a software engineer in Vienna. I build AI systems and web applications, and I don’t hand them over halfway. Database, APIs, containers, hosting, and whatever happens after launch. Right now that means SaaS products and client applications at DORA Consulting, and an MSc in Software Engineering & Internet Computing at TU Wien. One of them has exams.',
   ],
   // The person behind the work. Each claim needs something on this page or the CV behind it.
   character: [

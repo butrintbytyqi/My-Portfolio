@@ -12,9 +12,9 @@ export const profile = {
   github: 'https://github.com/butrintbytyqi',
   linkedin: 'https://www.linkedin.com/in/butrint-bytyqi-37859a235/',
   cvUrl: 'ButrintBytyqiCV.pdf',
-  intro: 'Software engineer at DORA Consulting in Vienna.',
+  intro: 'I build software, from the first database table to the running server.',
   introMore:
-    'Studying for an MSc in Software Engineering & Internet Computing at TU Wien. Previously founding AI systems engineer at Attanda.',
+    'Software engineer at DORA Consulting. Master’s student at TU Wien. Before that, founding AI systems engineer at Attanda.',
   // Shown in the opening screen. The first two were confirmed in December 2026
   // (see caseStudies.js), so update them when they change.
   stats: [
