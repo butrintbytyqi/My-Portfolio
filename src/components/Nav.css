@@ -17,10 +17,6 @@
 .nav__pill,
 .nav__menu {
   pointer-events: auto;
-  background: rgb(255 255 255 / 0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: var(--lift);
 }
 
 .nav__pill {
@@ -112,7 +108,7 @@
 }
 
 .nav__link:hover {
-  background: var(--panel);
+  background: rgb(22 22 21 / 0.06);
 }
 
 .nav__social {

@@ -75,7 +75,8 @@ function Carousel() {
             <div className="slide__text">
               <h3>{project.title}</h3>
               <p className="quiet">{when(project)}</p>
-              <p className="slide__desc">{project.description}</p>
+              <p className="slide__desc">{project.tagline}</p>
+              <p className="quiet slide__role">{project.description}</p>
               <p className="quiet slide__role">
                 {[project.role, project.outcome].filter(Boolean).join(' ')}
               </p>
